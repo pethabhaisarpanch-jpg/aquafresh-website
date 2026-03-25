@@ -1,0 +1,3750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaFresh Sea Foods – Fresh From Sea To Your Door</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #003d5b;
+  --deep: #001f2e;
+  --aqua: #00b4d8;
+  --foam: #caf0f8;
+  --sand: #f5f0e8;
+  --coral: #ff6b6b;
+  --gold: #ffd166;
+  --white: #ffffff;
+  --text: #1a2634;
+  --muted: #6b7c8a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── HEADER ─────────────────────────────── */
+header {
+  position: fixed; top:0; width:100%; z-index:1000;
+  background: rgba(0,29,46,0.96);
+  backdrop-filter: blur(12px);
+  padding: 0 5%;
+  display: flex; align-items:center; justify-content:space-between;
+  height: 70px;
+  border-bottom: 1px solid rgba(0,180,216,0.2);
+}
+
+.logo {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.logo-icon { font-size:2rem; }
+.logo-text { display:flex; flex-direction:column; line-height:1; }
+.logo-text .brand { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--aqua); font-weight:700; }
+.logo-text .tagline { font-size:0.6rem; color:rgba(255,255,255,0.5); letter-spacing:2px; text-transform:uppercase; }
+
+nav { display:flex; gap:2rem; align-items:center; }
+nav a { color:rgba(255,255,255,0.8); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.3s; }
+nav a:hover { color:var(--aqua); }
+
+.header-actions { display:flex; gap:1rem; align-items:center; }
+.btn-cart {
+  background: var(--aqua); color:var(--deep);
+  border:none; padding:8px 20px; border-radius:50px;
+  font-weight:600; font-size:0.85rem; cursor:pointer;
+  display:flex; align-items:center; gap:6px;
+  transition: all 0.3s;
+}
+.btn-cart:hover { background:var(--foam); transform:scale(1.05); }
+.cart-count {
+  background:var(--coral); color:white;
+  width:20px; height:20px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; font-weight:700;
+}
+
+/* ── HERO ────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--deep) 0%, #004e73 50%, #006994 100%);
+  display:flex; align-items:center;
+  position:relative; overflow:hidden;
+  padding: 70px 5% 0;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300b4d8' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.waves {
+  position:absolute; bottom:0; left:0; width:100%;
+  overflow:hidden; line-height:0;
+}
+.waves svg { width:100%; height:120px; }
+
+.hero-content {
+  position:relative; z-index:2;
+  max-width:580px;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(0,180,216,0.15); border:1px solid rgba(0,180,216,0.4);
+  color:var(--aqua); padding:6px 16px; border-radius:50px;
+  font-size:0.8rem; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  color:white; line-height:1.1;
+  margin-bottom:1.2rem;
+}
+.hero h1 span { color:var(--aqua); }
+
+.hero p {
+  color:rgba(255,255,255,0.7);
+  font-size:1.1rem; line-height:1.7;
+  margin-bottom:2rem;
+  max-width:440px;
+}
+
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+.btn-primary {
+  background: linear-gradient(135deg,var(--aqua),#0077b6);
+  color:white; border:none; padding:14px 32px;
+  border-radius:50px; font-weight:600; font-size:1rem;
+  cursor:pointer; transition:all 0.3s;
+  box-shadow: 0 8px 25px rgba(0,180,216,0.4);
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,180,216,0.5); }
+
+.btn-outline {
+  background:transparent; border:2px solid rgba(255,255,255,0.4);
+  color:white; padding:14px 32px; border-radius:50px;
+  font-weight:600; font-size:1rem; cursor:pointer; transition:all 0.3s;
+}
+.btn-outline:hover { border-color:var(--aqua); color:var(--aqua); transform:translateY(-3px); }
+
+.hero-stats {
+  display:flex; gap:2.5rem; margin-top:3rem;
+  padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1);
+}
+.stat { text-align:center; }
+.stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--aqua); font-weight:900; }
+.stat-label { color:rgba(255,255,255,0.5); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; }
+
+.hero-image {
+  position:absolute; right:-2%; bottom:8%;
+  width:45%; max-width:620px;
+  font-size:18rem; line-height:1;
+  opacity:0.12;
+  animation: float 6s ease-in-out infinite;
+  user-select:none;
+}
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-20px) rotate(-5deg); }
+}
+
+/* ── TRUST BAR ───────────────────────────── */
+.trust-bar {
+  background:var(--ocean);
+  padding:1.2rem 5%;
+  display:flex; gap:2rem; justify-content:center; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:8px;
+  color:var(--foam); font-size:0.85rem; font-weight:500;
+}
+.trust-item span:first-child { font-size:1.2rem; }
+
+/* ── SECTIONS ─────────────────────────────── */
+section { padding:80px 5%; }
+
+.section-header { text-align:center; margin-bottom:3rem; }
+.section-label {
+  color:var(--aqua); font-size:0.8rem; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase; margin-bottom:0.5rem;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem); color:var(--deep);
+  margin-bottom:0.8rem;
+}
+.section-sub { color:var(--muted); max-width:500px; margin:0 auto; line-height:1.7; }
+
+/* ── CATEGORIES ──────────────────────────── */
+.categories { background:white; }
+
+.cat-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(160px,1fr));
+  gap:1.2rem;
+}
+
+.cat-card {
+  background:var(--sand);
+  border-radius:20px; padding:1.5rem 1rem;
+  text-align:center; cursor:pointer;
+  transition:all 0.3s;
+  border:2px solid transparent;
+  position:relative; overflow:hidden;
+}
+.cat-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,var(--ocean),var(--aqua));
+  opacity:0; transition:0.3s;
+}
+.cat-card:hover { border-color:var(--aqua); transform:translateY(-5px); box-shadow:0 15px 35px rgba(0,61,91,0.15); }
+.cat-card:hover::before { opacity:0.06; }
+.cat-card.active { border-color:var(--aqua); background:rgba(0,180,216,0.05); }
+
+.cat-icon { font-size:2.8rem; margin-bottom:0.7rem; position:relative; z-index:1; }
+.cat-name { font-weight:600; font-size:0.9rem; color:var(--deep); position:relative; z-index:1; }
+.cat-count { font-size:0.75rem; color:var(--muted); position:relative; z-index:1; }
+
+/* ── PRODUCTS ────────────────────────────── */
+.products { background:var(--sand); }
+
+.filter-bar {
+  display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;
+  align-items:center; justify-content:space-between;
+}
+.filter-pills { display:flex; gap:0.6rem; flex-wrap:wrap; }
+.pill {
+  padding:6px 18px; border-radius:50px; font-size:0.85rem; font-weight:500;
+  border:2px solid #ddd; background:white; cursor:pointer; transition:all 0.2s;
+  color:var(--muted);
+}
+.pill.active, .pill:hover { border-color:var(--aqua); background:var(--aqua); color:white; }
+
+.sort-select {
+  padding:8px 16px; border-radius:50px;
+  border:2px solid #ddd; font-size:0.85rem;
+  background:white; color:var(--text); cursor:pointer; outline:none;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+}
+
+.product-card {
+  background:white; border-radius:20px; overflow:hidden;
+  transition:all 0.3s; cursor:pointer;
+  box-shadow:0 2px 15px rgba(0,0,0,0.06);
+  position:relative;
+}
+.product-card:hover { transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,61,91,0.15); }
+
+.product-badge {
+  position:absolute; top:12px; left:12px; z-index:2;
+  background:var(--coral); color:white;
+  padding:4px 12px; border-radius:50px; font-size:0.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.product-badge.fresh { background:var(--ocean); }
+.product-badge.bestseller { background:var(--gold); color:var(--deep); }
+
+.product-img-wrap {
+  height:200px; background:linear-gradient(135deg,#e8f4f8,#caf0f8);
+  display:flex; align-items:center; justify-content:center;
+  font-size:5rem; position:relative; overflow:hidden;
+}
+.product-img-wrap::after {
+  content:''; position:absolute;
+  bottom:0; left:0; right:0; height:40px;
+  background:linear-gradient(transparent,white);
+}
+
+.wishlist-btn {
+  position:absolute; top:12px; right:12px; z-index:2;
+  width:36px; height:36px; border-radius:50%;
+  background:white; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; transition:all 0.2s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.wishlist-btn:hover { transform:scale(1.15); }
+.wishlist-btn.active { color:var(--coral); }
+
+.product-info { padding:1.2rem; }
+.product-name { font-weight:700; font-size:1rem; margin-bottom:0.3rem; color:var(--deep); }
+.product-weight { color:var(--muted); font-size:0.8rem; margin-bottom:0.5rem; }
+.product-rating { display:flex; align-items:center; gap:4px; margin-bottom:0.8rem; }
+.stars { color:var(--gold); font-size:0.85rem; }
+.rating-count { color:var(--muted); font-size:0.75rem; }
+
+.product-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:0.8rem;
+}
+.price-wrap { display:flex; flex-direction:column; }
+.price { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--ocean); font-weight:700; }
+.price-orig { font-size:0.8rem; color:var(--muted); text-decoration:line-through; }
+.discount { color:var(--coral); font-size:0.75rem; font-weight:600; }
+
+.add-btn {
+  background:var(--ocean); color:white;
+  border:none; width:40px; height:40px; border-radius:50%;
+  font-size:1.3rem; cursor:pointer; transition:all 0.3s;
+  display:flex; align-items:center; justify-content:center;
+}
+.add-btn:hover { background:var(--aqua); transform:rotate(90deg) scale(1.1); }
+
+/* qty control */
+.qty-control {
+  display:flex; align-items:center; gap:8px;
+}
+.qty-btn {
+  background:var(--ocean); color:white;
+  border:none; width:32px; height:32px; border-radius:50%;
+  font-size:1rem; cursor:pointer; transition:0.2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.qty-btn:hover { background:var(--aqua); }
+.qty-num { font-weight:700; font-size:1rem; min-width:24px; text-align:center; }
+
+/* ── HOW IT WORKS ─────────────────────────── */
+.how-it-works { background:var(--ocean); }
+.how-it-works .section-title { color:white; }
+.how-it-works .section-label { color:var(--aqua); }
+.how-it-works .section-sub { color:rgba(255,255,255,0.6); }
+
+.steps-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem; position:relative;
+}
+.steps-grid::before {
+  content:''; position:absolute; top:50px; left:10%; right:10%;
+  height:2px; background:rgba(0,180,216,0.3);
+  z-index:0;
+}
+
+.step-card {
+  text-align:center; position:relative; z-index:1;
+}
+.step-num {
+  width:80px; height:80px; border-radius:50%;
+  background:rgba(0,180,216,0.15); border:2px solid var(--aqua);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem; margin:0 auto 1.2rem;
+  transition:all 0.3s;
+}
+.step-card:hover .step-num { background:var(--aqua); transform:scale(1.1); }
+.step-title { font-weight:700; color:white; margin-bottom:0.5rem; font-size:1.05rem; }
+.step-desc { color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.6; }
+
+/* ── OFFERS ──────────────────────────────── */
+.offers { background:white; }
+
+.offers-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+}
+
+.offer-card {
+  border-radius:20px; padding:2rem;
+  display:flex; align-items:center; gap:1.5rem;
+  position:relative; overflow:hidden; cursor:pointer;
+  transition:transform 0.3s;
+}
+.offer-card:hover { transform:scale(1.02); }
+.offer-card.ocean { background:linear-gradient(135deg,var(--deep),var(--ocean)); color:white; }
+.offer-card.aqua { background:linear-gradient(135deg,#0077b6,var(--aqua)); color:white; }
+.offer-card.coral { background:linear-gradient(135deg,#c9184a,var(--coral)); color:white; }
+.offer-card.gold { background:linear-gradient(135deg,#e67700,var(--gold)); color:var(--deep); }
+
+.offer-icon { font-size:3.5rem; flex-shrink:0; }
+.offer-text h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:0.3rem; }
+.offer-text p { opacity:0.85; font-size:0.9rem; margin-bottom:0.8rem; }
+.offer-code {
+  display:inline-block; border:2px dashed rgba(255,255,255,0.5);
+  padding:4px 14px; border-radius:8px; font-size:0.8rem;
+  font-weight:700; letter-spacing:2px;
+}
+
+/* ── TESTIMONIALS ─────────────────────────── */
+.testimonials { background:var(--sand); }
+
+.testi-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.testi-card {
+  background:white; border-radius:20px; padding:1.8rem;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+  transition:transform 0.3s;
+}
+.testi-card:hover { transform:translateY(-5px); }
+.testi-stars { color:var(--gold); font-size:1rem; margin-bottom:0.8rem; }
+.testi-text { color:var(--text); line-height:1.7; margin-bottom:1.2rem; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:0.8rem; }
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg,var(--ocean),var(--aqua));
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:700; font-size:1rem;
+}
+.testi-name { font-weight:700; font-size:0.9rem; }
+.testi-loc { color:var(--muted); font-size:0.78rem; }
+
+/* ── NEWSLETTER ──────────────────────────── */
+.newsletter {
+  background:linear-gradient(135deg,var(--ocean),#005f80);
+  text-align:center;
+}
+.newsletter h2 { font-family:'Playfair Display',serif; font-size:2.5rem; color:white; margin-bottom:0.8rem; }
+.newsletter p { color:rgba(255,255,255,0.7); margin-bottom:2rem; font-size:1.05rem; }
+.newsletter-form { display:flex; gap:0.8rem; justify-content:center; max-width:500px; margin:0 auto; }
+.newsletter-input {
+  flex:1; padding:14px 20px; border-radius:50px;
+  border:none; outline:none; font-size:0.95rem;
+  background:rgba(255,255,255,0.15); color:white;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+}
+.newsletter-input::placeholder { color:rgba(255,255,255,0.5); }
+.newsletter-input:focus { background:rgba(255,255,255,0.25); }
+
+/* ── FOOTER ──────────────────────────────── */
+footer {
+  background:var(--deep); color:rgba(255,255,255,0.7);
+  padding:60px 5% 30px;
+}
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+}
+.footer-brand .brand-name { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--aqua); }
+.footer-brand p { font-size:0.88rem; line-height:1.7; margin:0.8rem 0 1.2rem; max-width:280px; }
+.social-links { display:flex; gap:0.8rem; }
+.social-btn {
+  width:38px; height:38px; border-radius:50%;
+  background:rgba(0,180,216,0.15); border:1px solid rgba(0,180,216,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; cursor:pointer; transition:all 0.2s;
+  text-decoration:none; color:var(--foam);
+}
+.social-btn:hover { background:var(--aqua); transform:scale(1.1); }
+
+.footer-col h4 { color:white; font-size:0.9rem; font-weight:700; margin-bottom:1.2rem; letter-spacing:1px; text-transform:uppercase; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.6rem; }
+.footer-col ul li a { color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+.footer-col ul li a:hover { color:var(--aqua); }
+
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:1.5rem; display:flex;
+  justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:1rem; font-size:0.82rem;
+}
+
+/* ── CART SIDEBAR ─────────────────────────── */
+.cart-overlay {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5);
+  z-index:2000; backdrop-filter:blur(4px);
+}
+.cart-overlay.open { display:block; }
+
+.cart-sidebar {
+  position:fixed; top:0; right:-420px; width:420px; height:100vh;
+  background:white; z-index:2001; padding:0;
+  transition:right 0.4s cubic-bezier(0.16,1,0.3,1);
+  display:flex; flex-direction:column;
+  box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+}
+.cart-sidebar.open { right:0; }
+
+.cart-header {
+  padding:1.5rem; border-bottom:1px solid #eee;
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--deep);
+}
+.cart-header h3 { color:white; font-family:'Playfair Display',serif; font-size:1.2rem; }
+.cart-close { background:none; border:none; color:white; font-size:1.5rem; cursor:pointer; }
+
+.cart-items { flex:1; overflow-y:auto; padding:1rem; }
+.cart-empty { text-align:center; padding:3rem 1rem; color:var(--muted); }
+.cart-empty-icon { font-size:4rem; margin-bottom:1rem; }
+
+.cart-item {
+  display:flex; gap:1rem; padding:1rem 0;
+  border-bottom:1px solid #f0f0f0; align-items:center;
+}
+.cart-item-img {
+  width:60px; height:60px; border-radius:12px;
+  background:var(--foam); display:flex; align-items:center;
+  justify-content:center; font-size:2rem; flex-shrink:0;
+}
+.cart-item-info { flex:1; }
+.cart-item-name { font-weight:600; font-size:0.9rem; margin-bottom:0.2rem; }
+.cart-item-weight { color:var(--muted); font-size:0.78rem; margin-bottom:0.4rem; }
+.cart-item-price { color:var(--ocean); font-weight:700; font-size:0.95rem; }
+.cart-item-remove { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; transition:color 0.2s; }
+.cart-item-remove:hover { color:var(--coral); }
+
+.cart-footer { padding:1.5rem; border-top:1px solid #eee; }
+.cart-summary { margin-bottom:1rem; }
+.cart-row { display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.9rem; }
+.cart-row.total { font-weight:700; font-size:1.1rem; color:var(--deep); padding-top:0.5rem; border-top:1px solid #eee; }
+.checkout-btn {
+  width:100%; padding:16px; background:linear-gradient(135deg,var(--ocean),var(--aqua));
+  color:white; border:none; border-radius:50px; font-size:1rem;
+  font-weight:700; cursor:pointer; transition:all 0.3s;
+  letter-spacing:0.5px;
+}
+.checkout-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,61,91,0.3); }
+
+/* ── MODAL ───────────────────────────────── */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.6); z-index:3000;
+  backdrop-filter:blur(4px);
+  align-items:center; justify-content:center;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:white; border-radius:24px;
+  max-width:520px; width:90%; padding:2.5rem;
+  animation:modalPop 0.3s ease;
+  max-height:90vh; overflow-y:auto;
+}
+@keyframes modalPop {
+  from { opacity:0; transform:scale(0.8); }
+  to { opacity:1; transform:scale(1); }
+}
+.modal-close { float:right; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted); }
+.modal-icon { font-size:5rem; text-align:center; margin-bottom:1rem; }
+.modal-title { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--deep); margin-bottom:0.5rem; }
+.modal-sub { color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem; }
+.modal-price { font-size:2rem; color:var(--ocean); font-weight:700; font-family:'Playfair Display',serif; margin-bottom:1.5rem; }
+.modal-rating { display:flex; align-items:center; gap:6px; margin-bottom:1rem; }
+
+.weight-options { display:flex; gap:0.6rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.weight-opt {
+  padding:8px 18px; border-radius:50px;
+  border:2px solid #ddd; cursor:pointer;
+  font-size:0.85rem; font-weight:500;
+  transition:all 0.2s;
+}
+.weight-opt.active { border-color:var(--ocean); background:var(--ocean); color:white; }
+
+.modal-actions { display:flex; gap:0.8rem; }
+.modal-add-btn { flex:1; padding:14px; background:var(--ocean); color:white; border:none; border-radius:50px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.3s; }
+.modal-add-btn:hover { background:var(--aqua); }
+.modal-wish-btn { padding:14px 20px; border:2px solid #ddd; border-radius:50px; background:none; cursor:pointer; font-size:1.2rem; transition:all 0.2s; }
+.modal-wish-btn:hover { border-color:var(--coral); }
+
+/* ── TOAST ───────────────────────────────── */
+.toast {
+  position:fixed; bottom:30px; right:30px; z-index:9999;
+  background:var(--deep); color:white;
+  padding:14px 24px; border-radius:50px;
+  font-size:0.9rem; font-weight:500;
+  transform:translateY(100px); opacity:0;
+  transition:all 0.3s; display:flex; align-items:center; gap:8px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+.toast.success { border-left:4px solid var(--aqua); }
+
+/* ── SEARCH ──────────────────────────────── */
+.search-bar {
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:50px; padding:8px 16px;
+  transition:all 0.3s;
+}
+.search-bar:focus-within { background:rgba(255,255,255,0.2); border-color:var(--aqua); }
+.search-bar input {
+  background:none; border:none; outline:none;
+  color:white; font-size:0.88rem; width:150px;
+}
+.search-bar input::placeholder { color:rgba(255,255,255,0.5); }
+.search-bar span { color:rgba(255,255,255,0.5); }
+
+/* ── DELIVERY BANNER ─────────────────────── */
+.delivery-banner {
+  background:var(--gold); padding:0.6rem 5%;
+  text-align:center; font-size:0.85rem; font-weight:600;
+  color:var(--deep); display:flex; align-items:center; justify-content:center; gap:0.5rem;
+}
+
+/* ── LOGIN BTN HEADER ────────────────────── */
+.btn-login-header {
+  background: rgba(0,180,216,0.15); border: 1px solid rgba(0,180,216,0.4);
+  color: var(--foam); padding: 8px 18px; border-radius: 50px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+  margin-right: 0.5rem;
+}
+.btn-login-header:hover { background: var(--aqua); color: var(--deep); }
+
+.user-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(0,180,216,0.15); border: 1px solid rgba(0,180,216,0.3);
+  border-radius: 50px; padding: 6px 14px; cursor: pointer;
+  color: var(--foam); font-size: 0.85rem; font-weight: 600;
+  transition: all 0.3s; position: relative;
+}
+.user-pill:hover { background: rgba(0,180,216,0.25); }
+.user-dropdown {
+  display: none; position: absolute; top: calc(100% + 10px); right: 0;
+  background: white; border-radius: 16px; min-width: 200px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15); overflow: hidden; z-index: 500;
+  border: 1px solid #eee;
+}
+.user-pill:hover .user-dropdown { display: block; }
+.user-dropdown-item {
+  padding: 12px 18px; display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; color: var(--text); cursor: pointer; transition: background 0.2s;
+  text-decoration: none;
+}
+.user-dropdown-item:hover { background: var(--sand); }
+.user-dropdown-item.danger { color: var(--coral); }
+.user-dropdown-divider { border: none; border-top: 1px solid #eee; margin: 4px 0; }
+
+/* ── AUTH MODAL ──────────────────────────── */
+.auth-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,20,30,0.7); z-index: 5000;
+  backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.auth-overlay.open { display: flex; }
+
+.auth-box {
+  background: white; border-radius: 28px;
+  width: 90%; max-width: 440px;
+  overflow: hidden; animation: modalPop 0.35s ease;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.auth-header {
+  background: linear-gradient(135deg, var(--deep), #004e73);
+  padding: 2.5rem 2.5rem 2rem; text-align: center; position: relative;
+}
+.auth-header .fish-deco { font-size: 3.5rem; margin-bottom: 0.5rem; }
+.auth-header h2 { font-family: 'Playfair Display', serif; color: white; font-size: 1.8rem; margin-bottom: 0.3rem; }
+.auth-header p { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
+
+.auth-tabs {
+  display: flex; border-bottom: 2px solid #eee;
+}
+.auth-tab {
+  flex: 1; padding: 14px; text-align: center; cursor: pointer;
+  font-weight: 600; font-size: 0.9rem; color: var(--muted);
+  border: none; background: none; transition: all 0.3s;
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.auth-tab.active { color: var(--ocean); border-bottom-color: var(--aqua); }
+
+.auth-body { padding: 2rem 2.5rem; }
+
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+
+.form-group { margin-bottom: 1.2rem; }
+.form-label {
+  display: block; font-size: 0.82rem; font-weight: 600;
+  color: var(--text); margin-bottom: 0.4rem; letter-spacing: 0.3px;
+}
+.form-input {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  border: 2px solid #e8e8e8; font-size: 0.92rem;
+  outline: none; transition: all 0.3s; font-family: inherit;
+  background: var(--sand);
+}
+.form-input:focus { border-color: var(--aqua); background: white; box-shadow: 0 0 0 4px rgba(0,180,216,0.1); }
+.form-input.error { border-color: var(--coral); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.auth-submit {
+  width: 100%; padding: 14px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--ocean), var(--aqua));
+  color: white; border: none; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; margin-top: 0.5rem;
+  letter-spacing: 0.5px;
+}
+.auth-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,61,91,0.35); }
+
+.auth-divider {
+  text-align: center; margin: 1rem 0; color: var(--muted);
+  font-size: 0.8rem; position: relative;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; position: absolute; top: 50%; width: 38%; height: 1px; background: #eee;
+}
+.auth-divider::before { left: 0; }
+.auth-divider::after { right: 0; }
+
+.social-login { display: flex; gap: 0.8rem; }
+.social-login-btn {
+  flex: 1; padding: 11px; border: 2px solid #eee; border-radius: 12px;
+  background: white; cursor: pointer; font-size: 1.2rem; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 0.85rem; font-weight: 600; color: var(--text);
+}
+.social-login-btn:hover { border-color: var(--aqua); background: var(--foam); }
+
+.auth-footer-text { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+.auth-footer-text a { color: var(--aqua); cursor: pointer; font-weight: 600; }
+.auth-close-btn {
+  position: absolute; top: 1rem; right: 1rem;
+  background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+  width: 34px; height: 34px; color: white; font-size: 1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.auth-close-btn:hover { background: rgba(255,255,255,0.3); }
+
+.form-error { color: var(--coral); font-size: 0.78rem; margin-top: 0.3rem; }
+.form-success { color: #2d9e6b; font-size: 0.78rem; margin-top: 0.3rem; }
+
+.remember-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.check-label { display: flex; align-items: center; gap: 6px; font-size: 0.83rem; color: var(--muted); cursor: pointer; }
+.forgot-link { font-size: 0.83rem; color: var(--aqua); cursor: pointer; font-weight: 600; }
+.forgot-link:hover { text-decoration: underline; }
+
+/* ── ADMIN PANEL ─────────────────────────── */
+.admin-overlay {
+  display: none; position: fixed; inset: 0;
+  background: var(--deep); z-index: 8000;
+  flex-direction: column;
+}
+.admin-overlay.open { display: flex; }
+
+.admin-topbar {
+  background: rgba(0,0,0,0.4); padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; border-bottom: 1px solid rgba(0,180,216,0.2);
+  flex-shrink: 0;
+}
+.admin-logo { font-family: 'Playfair Display', serif; color: var(--aqua); font-size: 1.2rem; }
+.admin-topbar-right { display: flex; align-items: center; gap: 1rem; }
+.admin-badge { background: var(--coral); color: white; padding: 3px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; }
+.admin-close-btn {
+  background: rgba(255,0,0,0.15); border: 1px solid rgba(255,0,0,0.3);
+  color: #ff6b6b; padding: 7px 18px; border-radius: 50px;
+  cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;
+}
+.admin-close-btn:hover { background: rgba(255,0,0,0.3); }
+
+.admin-layout { display: flex; flex: 1; overflow: hidden; }
+
+.admin-sidebar {
+  width: 240px; background: rgba(0,0,0,0.3);
+  border-right: 1px solid rgba(0,180,216,0.15);
+  padding: 1.5rem 0; flex-shrink: 0; overflow-y: auto;
+}
+.admin-sidebar-label {
+  padding: 0.5rem 1.5rem; font-size: 0.68rem; font-weight: 700;
+  color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+.admin-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 1.5rem; color: rgba(255,255,255,0.6);
+  cursor: pointer; transition: all 0.2s; font-size: 0.9rem; font-weight: 500;
+  border-left: 3px solid transparent;
+}
+.admin-nav-item:hover { background: rgba(0,180,216,0.08); color: rgba(255,255,255,0.9); }
+.admin-nav-item.active { background: rgba(0,180,216,0.12); color: var(--aqua); border-left-color: var(--aqua); }
+.admin-nav-item .nav-icon { font-size: 1.1rem; width: 22px; }
+
+.admin-main {
+  flex: 1; overflow-y: auto; padding: 2rem;
+  color: white;
+}
+
+.admin-page { display: none; }
+.admin-page.active { display: block; }
+
+.admin-page-title {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem;
+  color: white; margin-bottom: 0.3rem;
+}
+.admin-page-sub { color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-bottom: 2rem; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+.stat-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.5rem; position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card::before {
+  content: ''; position: absolute; top: -20px; right: -20px;
+  width: 80px; height: 80px; border-radius: 50%;
+  opacity: 0.08;
+}
+.stat-card.blue::before { background: var(--aqua); }
+.stat-card.green::before { background: #2ecc71; }
+.stat-card.yellow::before { background: var(--gold); }
+.stat-card.red::before { background: var(--coral); }
+
+.stat-card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.stat-card-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: white; font-weight: 900; }
+.stat-card-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.2rem; }
+.stat-card-change { font-size: 0.78rem; margin-top: 0.5rem; }
+.stat-card-change.up { color: #2ecc71; }
+.stat-card-change.down { color: var(--coral); }
+
+.admin-section { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.07); }
+.admin-section-title { font-weight: 700; color: white; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; }
+.admin-btn {
+  padding: 8px 18px; border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: none;
+}
+.admin-btn.primary { background: var(--aqua); color: var(--deep); }
+.admin-btn.danger { background: rgba(255,107,107,0.2); color: var(--coral); border: 1px solid rgba(255,107,107,0.3); }
+.admin-btn.success { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.admin-table th {
+  text-align: left; padding: 10px 14px;
+  color: rgba(255,255,255,0.4); font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.admin-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); vertical-align: middle; }
+.admin-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+.status-badge { padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.status-badge.delivered { background: rgba(46,204,113,0.2); color: #2ecc71; }
+.status-badge.pending { background: rgba(255,209,102,0.2); color: var(--gold); }
+.status-badge.processing { background: rgba(0,180,216,0.2); color: var(--aqua); }
+.status-badge.cancelled { background: rgba(255,107,107,0.2); color: var(--coral); }
+
+.chart-bar-wrap { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 0.5rem; }
+.chart-bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chart-bar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, var(--ocean), var(--aqua));
+  transition: height 0.6s ease; min-height: 4px;
+}
+.chart-bar-label { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
+.chart-bar-val { font-size: 0.7rem; color: var(--aqua); font-weight: 700; }
+
+.quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+.quick-action-btn {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 1.2rem; text-align: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.quick-action-btn:hover { background: rgba(0,180,216,0.1); border-color: var(--aqua); transform: translateY(-3px); }
+.quick-action-btn .qa-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.quick-action-btn .qa-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+.admin-input {
+  width: 100%; padding: 10px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: white; font-size: 0.88rem; outline: none; font-family: inherit;
+  transition: all 0.2s;
+}
+.admin-input:focus { border-color: var(--aqua); background: rgba(0,180,216,0.08); }
+.admin-input::placeholder { color: rgba(255,255,255,0.3); }
+
+.admin-select {
+  padding: 8px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: white; font-size: 0.85rem; outline: none; cursor: pointer;
+}
+.admin-select option { background: var(--deep); color: white; }
+
+.product-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.product-admin-card {
+  background: rgba(255,255,255,0.05); border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s;
+}
+.product-admin-card:hover { transform: translateY(-4px); }
+.product-admin-img {
+  height: 100px; background: linear-gradient(135deg, rgba(0,61,91,0.8), rgba(0,180,216,0.2));
+  display: flex; align-items: center; justify-content: center; font-size: 3rem;
+}
+.product-admin-info { padding: 1rem; }
+.product-admin-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
+.product-admin-price { color: var(--aqua); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.6rem; }
+.product-admin-actions { display: flex; gap: 0.4rem; }
+
+.notification-dot {
+  width: 8px; height: 8px; background: var(--coral);
+  border-radius: 50%; display: inline-block; margin-left: 4px;
+}
+
+/* Admin tab highlight */
+/* ── GENERIC ADMIN MODAL ─────────────────── */
+.generic-modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.7); z-index:9500;
+  align-items:center; justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.generic-modal-overlay.open { display:flex; }
+.generic-modal-box {
+  background:#0d2b3e; border:1px solid rgba(0,180,216,0.25);
+  border-radius:22px; width:90%; max-width:480px;
+  animation:modalPop 0.3s ease;
+  box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  overflow:hidden;
+}
+.generic-modal-header {
+  background:linear-gradient(135deg,var(--deep),#004e73);
+  padding:1.2rem 1.5rem; display:flex; align-items:center; justify-content:space-between;
+}
+.generic-modal-header h3 { color:var(--aqua); font-family:'Playfair Display',serif; font-size:1.2rem; }
+.generic-modal-body { padding:1.5rem; }
+.generic-modal-footer { padding:1rem 1.5rem 1.5rem; display:flex; gap:0.8rem; justify-content:flex-end; }
+.gm-save-btn { padding:11px 28px; border-radius:50px; background:linear-gradient(135deg,var(--ocean),var(--aqua)); color:white; border:none; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.gm-save-btn:hover { transform:translateY(-2px); }
+.gm-cancel-btn { padding:11px 20px; border-radius:50px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7); font-weight:600; cursor:pointer; transition:all 0.2s; }
+.gm-cancel-btn:hover { background:rgba(255,107,107,0.15); color:var(--coral); }
+.admin-login-box {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(0,180,216,0.2);
+  border-radius: 24px; padding: 3rem; width: 90%; max-width: 420px;
+  text-align: center; animation: modalPop 0.3s ease;
+}
+.admin-login-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.admin-login-box h2 { font-family: 'Playfair Display', serif; color: var(--aqua); font-size: 1.8rem; margin-bottom: 0.5rem; }
+.admin-login-box p { color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-bottom: 2rem; }
+.admin-login-hint { background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.2); border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; text-align: left; }
+
+/* ── EDIT PRODUCT MODAL ──────────────────── */
+.edit-product-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); z-index: 9000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.edit-product-overlay.open { display: flex; }
+.edit-product-box {
+  background: #0d2b3e; border: 1px solid rgba(0,180,216,0.25);
+  border-radius: 24px; padding: 0; width: 90%; max-width: 560px;
+  animation: modalPop 0.3s ease; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+.edit-product-header {
+  background: linear-gradient(135deg, var(--deep), #004e73);
+  padding: 1.5rem 2rem; display: flex; align-items: center;
+  justify-content: space-between;
+}
+.edit-product-header h3 { font-family: 'Playfair Display', serif; color: var(--aqua); font-size: 1.4rem; }
+.edit-product-close {
+  background: rgba(255,255,255,0.1); border: none; border-radius: 50%;
+  width: 34px; height: 34px; color: white; font-size: 1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.edit-product-close:hover { background: rgba(255,0,0,0.3); }
+.edit-product-body { padding: 2rem; }
+.edit-field-label { color: rgba(255,255,255,0.55); font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 5px; letter-spacing: 0.3px; text-transform: uppercase; }
+.edit-product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.edit-product-footer { padding: 1rem 2rem 1.5rem; display: flex; gap: 0.8rem; }
+.edit-save-btn {
+  flex: 1; padding: 13px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--ocean), var(--aqua));
+  color: white; border: none; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+}
+.edit-save-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,180,216,0.3); }
+.edit-cancel-btn {
+  padding: 13px 24px; border-radius: 50px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.edit-cancel-btn:hover { background: rgba(255,107,107,0.15); color: var(--coral); border-color: rgba(255,107,107,0.3); }
+.edit-preview-icon { font-size: 4rem; text-align: center; margin-bottom: 1rem; transition: all 0.2s; }
+
+/* ── PHOTO UPLOAD ────────────────────────── */
+.photo-upload-zone {
+  border: 2px dashed rgba(0,180,216,0.4);
+  border-radius: 14px; padding: 1.5rem 1rem;
+  text-align: center; cursor: pointer;
+  transition: all 0.25s; background: rgba(0,180,216,0.04);
+  position: relative;
+}
+.photo-upload-zone:hover, .photo-upload-zone.drag-over {
+  border-color: var(--aqua);
+  background: rgba(0,180,216,0.1);
+  transform: scale(1.01);
+}
+.photo-upload-hint { pointer-events: none; }
+
+.photo-preview-grid {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.8rem;
+}
+.photo-thumb {
+  position: relative; width: 90px; height: 90px;
+  border-radius: 12px; overflow: hidden;
+  border: 2px solid rgba(0,180,216,0.3);
+  background: rgba(255,255,255,0.05);
+  flex-shrink: 0;
+  animation: thumbIn 0.25s ease;
+}
+@keyframes thumbIn {
+  from { opacity:0; transform:scale(0.7); }
+  to   { opacity:1; transform:scale(1); }
+}
+.photo-thumb img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.photo-thumb-main {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,180,216,0.9); color: white;
+  font-size: 0.6rem; font-weight: 700; text-align: center;
+  padding: 2px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.photo-thumb-del {
+  position: absolute; top: 4px; right: 4px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(220,50,50,0.85); color: white;
+  border: none; font-size: 0.7rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; line-height: 1;
+}
+.photo-thumb-del:hover { background: #e11; }
+.photo-thumb-set-main {
+  position: absolute; top: 4px; left: 4px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(0,61,91,0.85); color: var(--aqua);
+  border: none; font-size: 0.65rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.photo-thumb-set-main:hover { background: var(--ocean); }
+.photo-count-badge {
+  display: inline-block; background: rgba(0,180,216,0.2);
+  color: var(--aqua); border-radius: 50px; padding: 3px 10px;
+  font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem;
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width:768px) {
+  nav { display:none; }
+  .search-bar { display:none; }
+  .hero-stats { gap:1.5rem; }
+  .hero-image { display:none; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .steps-grid::before { display:none; }
+  .cart-sidebar { width:100%; right:-100%; }
+  .newsletter-form { flex-direction:column; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- DELIVERY BANNER -->
+<div class="delivery-banner">
+  🚚 FREE delivery on orders above ₹599 | ❄️ Temperature controlled packaging guaranteed
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <span class="logo-icon">🐠</span>
+    <span class="logo-text">
+      <span class="brand">AquaFresh</span>
+      <span class="tagline">Sea Foods</span>
+    </span>
+  </a>
+
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" placeholder="Search fish, prawns, crabs..." id="searchInput" oninput="filterProducts()">
+  </div>
+
+  <nav>
+    <a href="#categories">Categories</a>
+    <a href="#products">Shop</a>
+    <a href="#offers">Offers</a>
+    <a href="#how">How it Works</a>
+  </nav>
+
+  <div class="header-actions">
+    <div id="headerUserArea">
+      <button class="btn-login-header" onclick="openLogin()">👤 Login</button>
+    </div>
+    <button class="btn-cart" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🌊 Fresh From the Sea</div>
+    <h1>The Ocean's Finest, <span>At Your Door</span></h1>
+    <p>Premium quality seafood sourced daily from Gujarat's coastal waters. Cleaned, packed, and delivered fresh — straight to your kitchen.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollTo('#products')">🛒 Shop Now</button>
+      <button class="btn-outline" onclick="scrollTo('#how')">▶ How It Works</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Varieties</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2hr</div>
+        <div class="stat-label">Fast Delivery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">🐟</div>
+  <div class="waves">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,64L60,58.7C120,53,240,43,360,53.3C480,64,600,96,720,101.3C840,107,960,85,1080,74.7C1200,64,1320,64,1380,64L1440,64L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z" fill="#f5f0e8"/>
+    </svg>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>✅</span> FSSAI Certified</div>
+  <div class="trust-item"><span>❄️</span> Cold Chain Delivery</div>
+  <div class="trust-item"><span>⚡</span> Same Day Delivery</div>
+  <div class="trust-item"><span>🔄</span> 100% Freshness Guarantee</div>
+  <div class="trust-item"><span>🧼</span> Hygienically Cleaned</div>
+  <div class="trust-item"><span>📞</span> 24/7 Support</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <div class="section-label">Browse By Type</div>
+    <h2 class="section-title">Fresh Categories</h2>
+    <p class="section-sub">From the deep ocean to your plate – choose from our wide range of fresh seafood</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card active" onclick="filterCategory('all',this)">
+      <div class="cat-icon">🌊</div>
+      <div class="cat-name">All Seafood</div>
+      <div class="cat-count">50+ items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('fish',this)">
+      <div class="cat-icon">🐟</div>
+      <div class="cat-name">Fresh Fish</div>
+      <div class="cat-count">20 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('prawn',this)">
+      <div class="cat-icon">🦐</div>
+      <div class="cat-name">Prawns & Shrimp</div>
+      <div class="cat-count">8 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('crab',this)">
+      <div class="cat-icon">🦀</div>
+      <div class="cat-name">Crabs</div>
+      <div class="cat-count">6 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('lobster',this)">
+      <div class="cat-icon">🦞</div>
+      <div class="cat-name">Lobster</div>
+      <div class="cat-count">4 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('squid',this)">
+      <div class="cat-icon">🦑</div>
+      <div class="cat-name">Squid & Octopus</div>
+      <div class="cat-count">5 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('ready',this)">
+      <div class="cat-icon">🍱</div>
+      <div class="cat-name">Ready to Cook</div>
+      <div class="cat-count">12 items</div>
+    </div>
+    <div class="cat-card" onclick="filterCategory('marinated',this)">
+      <div class="cat-icon">🌶️</div>
+      <div class="cat-name">Marinated</div>
+      <div class="cat-count">10 items</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="filter-bar">
+    <div>
+      <div class="section-label">Fresh Stock</div>
+      <h2 class="section-title" style="font-size:2rem;margin:0">Our Products</h2>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <div class="filter-pills">
+        <span class="pill active" onclick="sortPill('all',this)">All</span>
+        <span class="pill" onclick="sortPill('bestseller',this)">Bestsellers</span>
+        <span class="pill" onclick="sortPill('new',this)">New Arrivals</span>
+        <span class="pill" onclick="sortPill('offer',this)">On Sale</span>
+      </div>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <!-- Products rendered by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div class="section-header">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">From our nets to your plate in just a few simple steps</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">🌊</div>
+      <div class="step-title">Freshly Caught</div>
+      <div class="step-desc">Our boats head out every morning. Fish arrive at our facility within hours of being caught from Gujarat's coast.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">🧼</div>
+      <div class="step-title">Cleaned & Packed</div>
+      <div class="step-desc">FSSAI-certified cleaning, scaling, and cutting. Vacuum-sealed in hygienic packaging with ice packs.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">📱</div>
+      <div class="step-title">You Order</div>
+      <div class="step-desc">Browse our fresh collection, pick your cuts, choose delivery time, and pay safely online or on delivery.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">🚚</div>
+      <div class="step-title">We Deliver</div>
+      <div class="step-desc">Temperature-controlled delivery right to your doorstep. Track your order in real-time on our app.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers">
+  <div class="section-header">
+    <div class="section-label">Special Deals</div>
+    <h2 class="section-title">Hot Offers</h2>
+    <p class="section-sub">Grab these limited-time deals on your favourite seafood</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card ocean">
+      <div class="offer-icon">🐟</div>
+      <div class="offer-text">
+        <h3>Fresh Fish Fiesta</h3>
+        <p>Get 20% off on all whole fish orders above ₹400</p>
+        <span class="offer-code">FISH20</span>
+      </div>
+    </div>
+    <div class="offer-card aqua">
+      <div class="offer-icon">🦐</div>
+      <div class="offer-text">
+        <h3>Prawn Party</h3>
+        <p>Buy 500g prawns, get 200g FREE! Limited stock</p>
+        <span class="offer-code">PRAWN500</span>
+      </div>
+    </div>
+    <div class="offer-card coral">
+      <div class="offer-icon">🚚</div>
+      <div class="offer-text">
+        <h3>Free Delivery Week</h3>
+        <p>Free delivery on all orders this week. No minimum!</p>
+        <span class="offer-code">FREEDEL</span>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <div class="offer-icon">👑</div>
+      <div class="offer-text">
+        <h3>First Order Deal</h3>
+        <p>New customers get flat ₹100 off on first order</p>
+        <span class="offer-code">WELCOME100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title">What People Say</h2>
+    <p class="section-sub">Real reviews from our happy seafood lovers across Gujarat</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"Superjali fresh fish mane 2 kalaak ma meli! Ekdam sachi freshness ane cleaning pan perfect hati. Will definitely order again."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RB</div>
+        <div>
+          <div class="testi-name">Rajan Bhai</div>
+          <div class="testi-loc">📍 Surat, Gujarat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"The pomfret I ordered was incredibly fresh – you can taste the quality. The packaging was excellent with ice packs. My whole family loved it!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PM</div>
+        <div>
+          <div class="testi-name">Priya Mehta</div>
+          <div class="testi-loc">📍 Ahmedabad, Gujarat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"First time ordering fish online and I was nervous, but AquaFresh totally changed my mind. Tiger prawns were massive and fresh. 100% recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SK</div>
+        <div>
+          <div class="testi-name">Suresh Kumar</div>
+          <div class="testi-loc">📍 Rajkot, Gujarat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"Best seafood delivery in Veraval! Aa log real fishermen sathe direct kaam kare che ane quality evi hoy che ke dukaan ma nathi malti!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">HP</div>
+        <div>
+          <div class="testi-name">Hemant Patel</div>
+          <div class="testi-loc">📍 Veraval, Gujarat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"The king crab was absolutely fresh and the delivery was on time. Love their marinated fish pieces too – perfect for weeknight grills."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NA</div>
+        <div>
+          <div class="testi-name">Nisha Agarwal</div>
+          <div class="testi-loc">📍 Vadodara, Gujarat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testi-text">"Real-time tracking feature is amazing! Jantu bhai ne phone karavanu padtu nathi – app ma j badhu check thai jay che. Super experience!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">VD</div>
+        <div>
+          <div class="testi-name">Vijay Desai</div>
+          <div class="testi-loc">📍 Bhavnagar, Gujarat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Get Fresh Deals in Your Inbox</h2>
+  <p>Subscribe for daily catch updates, exclusive offers & new arrivals</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Enter your email address">
+    <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe 🐠</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">🐠 AquaFresh Sea Foods</div>
+      <p>Gujarat's premium fresh seafood brand, delivering ocean-fresh quality straight from our boats to your family's table since 2019.</p>
+      <div class="social-links">
+        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">🐦</a>
+        <a class="social-btn" href="#">📺</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#products">Shop All</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">📧 <span class="__cf_email__" data-cfemail="b8d0ddd4d4d7f8d9c9cdd9decaddcbd096d1d6">[email&#160;protected]</span></a></li>
+        <li><a href="#">📍 Veraval Port, Gujarat</a></li>
+        <li><a href="#">🕐 7AM – 10PM Daily</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AquaFresh Sea Foods. All rights reserved.</span>
+    <span>💳 Payments: UPI • Debit/Credit Card • COD • Net Banking</span>
+    <span>🛡️ FSSAI Lic. No. 24-17-04/010/000123</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🐠</div>
+      <p>Your cart is empty!<br>Add some fresh seafood.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-summary">
+      <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-row"><span>Delivery</span><span id="deliveryFee">₹49</span></div>
+      <div class="cart-row"><span>Discount</span><span id="cartDiscount" style="color:var(--coral)">-₹0</span></div>
+      <div class="cart-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastMsg">✅ Added to cart!</span>
+</div>
+
+<!-- ══ AUTH MODAL ══════════════════════════════════ -->
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthOutside(event)">
+  <div class="auth-box">
+    <div class="auth-header">
+      <button class="auth-close-btn" onclick="closeAuth()">✕</button>
+      <div class="fish-deco">🐠</div>
+      <h2>AquaFresh</h2>
+      <p>Fresh seafood, delivered to your door</p>
+    </div>
+    <div class="auth-tabs" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr">
+      <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign Up</button>
+      <button class="auth-tab" id="dboyTab" onclick="switchAuthTab('dboy')" style="color:#00b4d8">🚚 Delivery</button>
+      <button class="auth-tab" id="adminTab" onclick="switchAuthTab('admin')" style="color:#f59e0b">🛡️ Admin</button>
+    </div>
+    <div class="auth-body">
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="loginForm">
+        <div class="form-group">
+          <label class="form-label">📧 Email / Mobile</label>
+          <input class="form-input" type="text" id="loginEmail" placeholder="your@email.com or 98765 43210">
+          <div class="form-error" id="loginEmailErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔒 Password</label>
+          <input class="form-input" type="password" id="loginPass" placeholder="Enter your password">
+          <div class="form-error" id="loginPassErr"></div>
+        </div>
+        <div class="remember-row">
+          <label class="check-label"><input type="checkbox"> Remember me</label>
+          <span class="forgot-link" onclick="showForgot()">Forgot password?</span>
+        </div>
+        <button class="auth-submit" onclick="doLogin()">🚀 Login to AquaFresh</button>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-login">
+          <button class="social-login-btn" onclick="socialLogin('Google')">🌐 Google</button>
+          <button class="social-login-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+        </div>
+        <div class="auth-footer-text">Don't have an account? <a onclick="switchAuthTab('signup')">Sign Up Free</a></div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form" id="signupForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">👤 First Name</label>
+            <input class="form-input" type="text" id="signupFirst" placeholder="Rajan">
+          </div>
+          <div class="form-group">
+            <label class="form-label">👤 Last Name</label>
+            <input class="form-input" type="text" id="signupLast" placeholder="Patel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📧 Email Address</label>
+          <input class="form-input" type="email" id="signupEmail" placeholder="your@email.com">
+          <div class="form-error" id="signupEmailErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📱 Mobile Number</label>
+          <input class="form-input" type="tel" id="signupPhone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🏠 Delivery Area (City)</label>
+          <input class="form-input" type="text" id="signupCity" placeholder="Surat, Ahmedabad, Rajkot...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔒 Password</label>
+          <input class="form-input" type="password" id="signupPass" placeholder="Min. 6 characters">
+          <div class="form-error" id="signupPassErr"></div>
+        </div>
+        <button class="auth-submit" onclick="doSignup()">🐠 Create My Account</button>
+        <div class="auth-footer-text">Already have an account? <a onclick="switchAuthTab('login')">Login</a></div>
+        <div class="auth-footer-text" style="margin-top:0.5rem;font-size:0.75rem;color:#bbb">By signing up you agree to our Terms & Privacy Policy.</div>
+      </div>
+
+      <!-- DELIVERY BOY FORMS -->
+      <div class="auth-form" id="dboyForm">
+        <div style="background:rgba(0,180,216,0.08);border:1px solid rgba(0,180,216,0.25);border-radius:12px;padding:0.9rem 1rem;margin-bottom:1rem;display:flex;align-items:flex-start;gap:0.7rem">
+          <span style="font-size:1.2rem">🚚</span>
+          <div>
+            <div style="font-weight:700;color:var(--aqua);font-size:0.85rem;margin-bottom:2px">Delivery Boy Portal</div>
+            <div style="font-size:0.78rem;color:var(--muted)">Login or register to manage your deliveries</div>
+          </div>
+        </div>
+        <div class="auth-tabs" style="margin-bottom:1rem;border-bottom:1px solid #eee">
+          <button class="auth-tab active" id="dbLoginTab" onclick="switchDboyTab('dbLogin')" style="font-size:0.8rem;padding:8px 12px">Login</button>
+          <button class="auth-tab" id="dbSignupTab" onclick="switchDboyTab('dbSignup')" style="font-size:0.8rem;padding:8px 12px">Register</button>
+        </div>
+        <!-- DBOY LOGIN -->
+        <div id="dbLoginForm" class="dboy-subform">
+          <div class="form-group">
+            <label class="form-label">📱 Mobile Number</label>
+            <input class="form-input" type="tel" id="dbPhone" placeholder="98765 43210">
+            <div class="form-error" id="dbPhoneErr"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🔒 Password</label>
+            <input class="form-input" type="password" id="dbPass" placeholder="Enter password">
+            <div class="form-error" id="dbPassErr"></div>
+          </div>
+          <button class="auth-submit" onclick="doDeliveryLogin()" style="background:linear-gradient(135deg,#006994,var(--aqua))">🚚 Login as Delivery Boy</button>
+          <div class="auth-footer-text" style="margin-top:0.7rem">New delivery partner? <a onclick="switchDboyTab('dbSignup')">Register here</a></div>
+        </div>
+        <!-- DBOY SIGNUP -->
+        <div id="dbSignupForm" class="dboy-subform" style="display:none">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">👤 Full Name</label>
+              <input class="form-input" type="text" id="dbName" placeholder="Bhavesh Parmar">
+            </div>
+            <div class="form-group">
+              <label class="form-label">📱 Mobile</label>
+              <input class="form-input" type="tel" id="dbRegPhone" placeholder="98765 43210">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🏘️ Delivery Zone</label>
+            <input class="form-input" type="text" id="dbZone" placeholder="e.g. North Veraval">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">🔒 Password</label>
+              <input class="form-input" type="password" id="dbRegPass" placeholder="Min 6 chars">
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔒 Confirm</label>
+              <input class="form-input" type="password" id="dbRegPass2" placeholder="Repeat">
+            </div>
+          </div>
+          <div class="form-error" id="dbRegErr"></div>
+          <button class="auth-submit" onclick="doDeliverySignup()" style="background:linear-gradient(135deg,#006994,var(--aqua))">✅ Register as Delivery Partner</button>
+          <div class="auth-footer-text" style="margin-top:0.7rem">Already registered? <a onclick="switchDboyTab('dbLogin')">Login</a></div>
+        </div>
+      </div>
+
+      <!-- ADMIN LOGIN FORM -->
+      <div class="auth-form" id="adminForm">
+        <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:0.9rem 1rem;margin-bottom:1.2rem;display:flex;align-items:flex-start;gap:0.7rem">
+          <span style="font-size:1.2rem">🛡️</span>
+          <div>
+            <div style="font-weight:700;color:#f59e0b;font-size:0.85rem;margin-bottom:2px">Admin Access Only</div>
+            <div style="font-size:0.78rem;color:var(--muted)">Demo: <strong>admin</strong> / <strong>aquafresh123</strong></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">👤 Admin Username</label>
+          <input class="form-input" type="text" id="adminUser" placeholder="admin" style="border-color:rgba(245,158,11,0.3)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🔒 Admin Password</label>
+          <input class="form-input" type="password" id="adminPass" placeholder="••••••••" style="border-color:rgba(245,158,11,0.3)" onkeydown="if(event.key==='Enter')doAdminLogin()">
+          <div class="form-error" id="adminLoginErr"></div>
+        </div>
+        <button class="auth-submit" onclick="doAdminLogin()" style="background:linear-gradient(135deg,#92400e,#f59e0b)">🚀 Access Admin Panel</button>
+        <div class="auth-footer-text" style="margin-top:0.8rem">
+          Not an admin? <a onclick="switchAuthTab('login')">Customer Login</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN LOGIN SCREEN ══════════════════════════ -->
+<!-- ══ ADMIN PANEL ═════════════════════════════════ -->
+<div class="admin-overlay" id="adminPanel">
+  <div class="admin-topbar">
+    <div class="admin-logo">🐠 AquaFresh <span class="admin-badge">ADMIN</span></div>
+    <div class="admin-topbar-right">
+      <span style="color:rgba(255,255,255,0.5);font-size:0.85rem">👤 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adccc9c0c4c3edccdcd8cccbdfc8dec583c4c3">[email&#160;protected]</a></span>
+      <button class="admin-close-btn" onclick="closeAdminPanel()">✕ Exit Admin</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-label">Main</div>
+      <div class="admin-nav-item active" onclick="adminNav('dashboard',this)"><span class="nav-icon">📊</span>Dashboard</div>
+      <div class="admin-nav-item" onclick="adminNav('orders',this)"><span class="nav-icon">📦</span>Orders <span class="notification-dot"></span></div>
+      <div class="admin-nav-item" onclick="adminNav('products',this)"><span class="nav-icon">🐟</span>Products</div>
+      <div class="admin-nav-item" onclick="adminNav('customers',this)"><span class="nav-icon">👥</span>Customers</div>
+      <div class="admin-sidebar-label">Management</div>
+      <div class="admin-nav-item" onclick="adminNav('inventory',this)"><span class="nav-icon">📋</span>Inventory</div>
+      <div class="admin-nav-item" onclick="adminNav('delivery',this)"><span class="nav-icon">🚚</span>Delivery</div>
+      <div class="admin-nav-item" onclick="adminNav('offers',this)"><span class="nav-icon">🏷️</span>Offers & Coupons</div>
+      <div class="admin-sidebar-label">Reports</div>
+      <div class="admin-nav-item" onclick="adminNav('analytics',this)"><span class="nav-icon">📈</span>Analytics</div>
+      <div class="admin-nav-item" onclick="adminNav('settings',this)"><span class="nav-icon">⚙️</span>Settings</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="admin-page active" id="page-dashboard">
+        <div class="admin-page-title">Dashboard</div>
+        <div class="admin-page-sub">Welcome back, Admin! Here's today's overview.</div>
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-card-icon">💰</div>
+            <div class="stat-card-num">₹48,250</div>
+            <div class="stat-card-label">Today's Revenue</div>
+            <div class="stat-card-change up">↑ 12% vs yesterday</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-card-icon">📦</div>
+            <div class="stat-card-num">84</div>
+            <div class="stat-card-label">Orders Today</div>
+            <div class="stat-card-change up">↑ 8 new in last hour</div>
+          </div>
+          <div class="stat-card yellow">
+            <div class="stat-card-icon">👥</div>
+            <div class="stat-card-num">5,241</div>
+            <div class="stat-card-label">Total Customers</div>
+            <div class="stat-card-change up">↑ 23 new today</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-card-icon">🐟</div>
+            <div class="stat-card-num">142 kg</div>
+            <div class="stat-card-label">Stock Remaining</div>
+            <div class="stat-card-change down">↓ Low on Pomfret</div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Weekly Sales <span style="font-size:0.8rem;color:rgba(255,255,255,0.4)">Last 7 days</span></div>
+          <div class="chart-bar-wrap" id="salesChart"></div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Quick Actions</div>
+          <div class="quick-actions">
+            <div class="quick-action-btn" onclick="adminNav('orders',null)">
+              <div class="qa-icon">📦</div>
+              <div class="qa-label">View Orders</div>
+            </div>
+            <div class="quick-action-btn" onclick="adminNav('products',null)">
+              <div class="qa-icon">➕</div>
+              <div class="qa-label">Add Product</div>
+            </div>
+            <div class="quick-action-btn" onclick="adminNav('delivery',null)">
+              <div class="qa-icon">🚚</div>
+              <div class="qa-label">Assign Delivery</div>
+            </div>
+            <div class="quick-action-btn" onclick="adminNav('offers',null)">
+              <div class="qa-icon">🏷️</div>
+              <div class="qa-label">Create Offer</div>
+            </div>
+            <div class="quick-action-btn" onclick="adminNav('analytics',null)">
+              <div class="qa-icon">📈</div>
+              <div class="qa-label">View Reports</div>
+            </div>
+            <div class="quick-action-btn">
+              <div class="qa-icon">📞</div>
+              <div class="qa-label">Call Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="admin-page" id="page-orders">
+        <div class="admin-page-title">Orders Management</div>
+        <div class="admin-page-sub">View, edit status and assign delivery for all orders</div>
+        <div class="admin-section">
+          <div class="admin-section-title">All Orders
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+              <select class="admin-select" id="orderFilterStatus" onchange="renderAdminOrders()">
+                <option value="all">All Status</option><option value="pending">Pending</option>
+                <option value="processing">Processing</option><option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <input class="admin-input" style="width:180px" type="text" id="orderSearch" placeholder="Search order/customer..." oninput="renderAdminOrders()">
+              <button class="admin-btn primary" onclick="openAddOrderModal()">+ New Order</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Date</th><th>Delivery Boy</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="admin-page" id="page-products">
+        <div class="admin-page-title">Products</div>
+        <div class="admin-page-sub">Manage your seafood catalog</div>
+        <div class="admin-section">
+          <div class="admin-section-title">Add New Product <button class="admin-btn primary" onclick="showAddProduct()">+ Add Product</button></div>
+          <div id="addProductForm" style="display:none;margin-bottom:1.5rem;background:rgba(255,255,255,0.04);border-radius:14px;padding:1.5rem;border:1px solid rgba(255,255,255,0.08)">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem">
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Product Name</label><input class="admin-input" id="apName" placeholder="e.g. Rohu Fish"></div>
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Price (₹)</label><input class="admin-input" id="apPrice" type="number" placeholder="299"></div>
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Original Price (₹)</label><input class="admin-input" id="apOrigPrice" type="number" placeholder="399"></div>
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Weight / Unit</label><input class="admin-input" id="apWeight" placeholder="e.g. 500g"></div>
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Category</label>
+              <select class="admin-input admin-select" id="apCat"><option value="fish">🐟 Fish</option><option value="prawn">🦐 Prawn</option><option value="crab">🦀 Crab</option><option value="lobster">🦞 Lobster</option><option value="squid">🦑 Squid</option><option value="ready">🍱 Ready to Cook</option><option value="marinated">🌶️ Marinated</option></select></div>
+              <div><label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Badge</label>
+              <select class="admin-input admin-select" id="apBadge"><option value="">None</option><option value="fresh">🌊 Fresh</option><option value="bestseller">⭐ Bestseller</option><option value="new">🆕 New</option></select></div>
+            </div>
+            <div style="margin-bottom:1rem">
+              <label class="form-label" style="color:rgba(255,255,255,0.6);font-size:0.78rem">Product Photos (Max 6)</label>
+              <div class="photo-upload-zone" id="apPhotoZone" onclick="document.getElementById('apPhotoInput').click()" ondrop="handleAddDrop(event)" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')">
+                <div class="photo-upload-hint">
+                  <div style="font-size:2rem;margin-bottom:0.4rem">📸</div>
+                  <div style="font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:0.2rem">Click to upload or drag & drop</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35)">JPG, PNG, WEBP • Max 5MB each • Up to 6 photos</div>
+                </div>
+              </div>
+              <input type="file" id="apPhotoInput" accept="image/*" multiple style="display:none" onchange="handleAddPhotos(event)">
+              <div class="photo-preview-grid" id="apPhotoPreview"></div>
+            </div>
+            <div style="display:flex;gap:0.8rem">
+              <button class="admin-btn primary" onclick="adminAddProduct()">✅ Save Product</button>
+              <button class="admin-btn danger" onclick="document.getElementById('addProductForm').style.display='none';clearAddPhotos()">✕ Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-admin-grid" id="adminProductGrid"></div>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div class="admin-page" id="page-customers">
+        <div class="admin-page-title">Customers</div>
+        <div class="admin-page-sub">View, edit and manage all registered customers</div>
+        <div class="admin-section">
+          <div class="admin-section-title">Customer List
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+              <input class="admin-input" style="width:200px" type="text" id="customerSearch" placeholder="Search name/email..." oninput="renderAdminCustomers()">
+              <select class="admin-select" id="customerFilter" onchange="renderAdminCustomers()">
+                <option value="all">All</option><option value="active">Active</option><option value="inactive">Inactive</option>
+              </select>
+              <button class="admin-btn primary" onclick="openAddCustomerModal()">+ Add Customer</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Orders</th><th>Spent</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="admin-page" id="page-inventory">
+        <div class="admin-page-title">Inventory</div>
+        <div class="admin-page-sub">Track and update fresh stock levels daily</div>
+        <div class="admin-section">
+          <div class="admin-section-title">Stock Status
+            <button class="admin-btn primary" onclick="openAddStockModal()">+ Add Stock Item</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Product</th><th>Category</th><th>Stock (kg)</th><th>Min Threshold</th><th>Status</th><th>Last Updated</th><th>Actions</th></tr></thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY -->
+      <div class="admin-page" id="page-delivery">
+        <div class="admin-page-title">Delivery Management</div>
+        <div class="admin-page-sub">Add, edit delivery boys and assign orders</div>
+        <div class="stats-grid">
+          <div class="stat-card blue"><div class="stat-card-icon">🚚</div><div class="stat-card-num" id="dStatOut">0</div><div class="stat-card-label">Out for Delivery</div></div>
+          <div class="stat-card green"><div class="stat-card-icon">✅</div><div class="stat-card-num" id="dStatDone">0</div><div class="stat-card-label">Delivered Today</div></div>
+          <div class="stat-card yellow"><div class="stat-card-icon">⏳</div><div class="stat-card-num" id="dStatPending">0</div><div class="stat-card-label">Pending Orders</div></div>
+          <div class="stat-card red"><div class="stat-card-icon">👷</div><div class="stat-card-num" id="dStatAgents">0</div><div class="stat-card-label">Total Agents</div></div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-title">Delivery Boys
+            <button class="admin-btn primary" onclick="openAddDeliveryBoyModal()">+ Add Delivery Boy</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Phone</th><th>Zone</th><th>Orders Today</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="deliveryBoysBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-title">Assign Order to Delivery Boy</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end;flex-wrap:wrap">
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:5px">Select Order</label>
+              <select class="admin-input admin-select" id="assignOrderSel"></select></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:5px">Select Delivery Boy</label>
+              <select class="admin-input admin-select" id="assignBoySel"></select></div>
+            <button class="admin-btn primary" onclick="doAssignDelivery()">✅ Assign</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFERS -->
+      <div class="admin-page" id="page-offers">
+        <div class="admin-page-title">Offers & Coupons</div>
+        <div class="admin-page-sub">Create and manage discount codes</div>
+        <div class="admin-section">
+          <div class="admin-section-title">Create New Coupon</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin-bottom:1rem">
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:4px">Coupon Code</label><input class="admin-input" id="newCouponCode" placeholder="e.g. SAVE20"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:4px">Discount %</label><input class="admin-input" type="number" id="newCouponDisc" placeholder="20"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:4px">Min Order ₹</label><input class="admin-input" type="number" id="newCouponMin" placeholder="299"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-bottom:4px">Expires</label><input class="admin-input" type="date" id="newCouponExp"></div>
+          </div>
+          <button class="admin-btn primary" onclick="adminAddCoupon()">✅ Create Coupon</button>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-title">All Coupons</div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Used</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="couponsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="admin-page" id="page-analytics">
+        <div class="admin-page-title">Analytics</div>
+        <div class="admin-page-sub">Business performance and insights</div>
+        <div class="stats-grid">
+          <div class="stat-card blue"><div class="stat-card-icon">💰</div><div class="stat-card-num">₹14.2L</div><div class="stat-card-label">This Month Revenue</div><div class="stat-card-change up">↑ 22% vs last month</div></div>
+          <div class="stat-card green"><div class="stat-card-icon">📦</div><div class="stat-card-num">1,843</div><div class="stat-card-label">Orders This Month</div><div class="stat-card-change up">↑ 18%</div></div>
+          <div class="stat-card yellow"><div class="stat-card-icon">⭐</div><div class="stat-card-num">4.87</div><div class="stat-card-label">Avg. Rating</div><div class="stat-card-change up">↑ 0.02</div></div>
+          <div class="stat-card red"><div class="stat-card-icon">🔄</div><div class="stat-card-num">68%</div><div class="stat-card-label">Repeat Customers</div><div class="stat-card-change up">↑ 5%</div></div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-title">Top Selling Products</div>
+          <table class="admin-table">
+            <thead><tr><th>Rank</th><th>Product</th><th>Units Sold</th><th>Revenue</th><th>Rating</th></tr></thead>
+            <tbody>
+              <tr><td>🥇</td><td>🐡 Silver Pomfret</td><td>423 kg</td><td>₹2,74,950</td><td>⭐ 4.9</td></tr>
+              <tr><td>🥈</td><td>🦐 Tiger Prawns</td><td>387 kg</td><td>₹2,01,240</td><td>⭐ 4.9</td></tr>
+              <tr><td>🥉</td><td>🍱 Marinated Fish Tikka</td><td>312 packs</td><td>₹99,840</td><td>⭐ 4.9</td></tr>
+              <tr><td>4</td><td>🌊 Mixed Seafood Pack</td><td>284 packs</td><td>₹1,98,516</td><td>⭐ 4.9</td></tr>
+              <tr><td>5</td><td>🐠 Surmai King Fish</td><td>241 kg</td><td>₹1,15,680</td><td>⭐ 4.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-page" id="page-settings">
+        <div class="admin-page-title">Settings</div>
+        <div class="admin-page-sub">Configure your store preferences</div>
+        <div class="admin-section">
+          <div class="admin-section-title">Store Information</div>
+          <div style="display:grid;gap:1rem;max-width:500px">
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.8rem;display:block;margin-bottom:5px">Store Name</label><input class="admin-input" value="AquaFresh Sea Foods"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.8rem;display:block;margin-bottom:5px">Contact Email</label><input class="admin-input" value="hello@aquafresh.in"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.8rem;display:block;margin-bottom:5px">Phone</label><input class="admin-input" value="+91 98765 43210"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.8rem;display:block;margin-bottom:5px">Address</label><input class="admin-input" value="Veraval Port, Gujarat 362265"></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.8rem;display:block;margin-bottom:5px">Free Delivery Above (₹)</label><input class="admin-input" type="number" value="599"></div>
+            <button class="admin-btn primary" onclick="showToast('✅ Settings saved!')">Save Settings</button>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-title">Change Admin Password</div>
+          <div style="display:grid;gap:1rem;max-width:400px">
+            <input class="admin-input" type="password" placeholder="Current password">
+            <input class="admin-input" type="password" placeholder="New password">
+            <input class="admin-input" type="password" placeholder="Confirm new password">
+            <button class="admin-btn primary" onclick="showToast('✅ Password updated!')">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+</div><!-- /admin-overlay -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── DATA ──────────────────────────────────────────────
+const products = [
+  { id:1, name:'Rohu Fish', icon:'🐟', category:'fish', weight:'500g', price:280, origPrice:350, rating:4.8, reviews:234, badge:'bestseller', desc:'Farm-fresh Rohu, cleaned and scaled. Perfect for Gujarati curry.', weights:['250g','500g','1kg'], discount:20 },
+  { id:2, name:'Tiger Prawns', icon:'🦐', category:'prawn', weight:'500g', price:520, origPrice:650, rating:4.9, reviews:189, badge:'fresh', desc:'Jumbo tiger prawns, head-on. Excellent for grilling or masala.', weights:['250g','500g','1kg'], discount:20 },
+  { id:3, name:'Blue Crab', icon:'🦀', category:'crab', weight:'1 piece', price:380, origPrice:480, rating:4.7, reviews:142, badge:'fresh', desc:'Live blue crab, hand-picked. Rich in protein and flavour.', weights:['Small','Medium','Large'], discount:21 },
+  { id:4, name:'Pomfret (Silver)', icon:'🐡', category:'fish', weight:'500g', price:650, origPrice:800, rating:4.9, reviews:312, badge:'bestseller', desc:'Premium silver pomfret from Veraval coast. Gujarat\'s favourite!', weights:['250g','500g','1kg'], discount:19 },
+  { id:5, name:'King Lobster', icon:'🦞', category:'lobster', weight:'1 piece', price:1200, origPrice:1500, rating:4.8, reviews:87, badge:'fresh', desc:'Live Atlantic-style lobster. A royal dining experience at home.', weights:['Small (400g)','Medium (600g)','Large (800g)'], discount:20 },
+  { id:6, name:'Squid Rings', icon:'🦑', category:'squid', weight:'300g', price:240, origPrice:300, rating:4.6, reviews:156, badge:'', desc:'Pre-cut squid rings, cleaned. Ready to fry or toss in masala.', weights:['300g','500g','1kg'], discount:20 },
+  { id:7, name:'Surmai (King Fish)', icon:'🐠', category:'fish', weight:'500g', price:480, origPrice:600, rating:4.8, reviews:267, badge:'bestseller', desc:'King Fish steaks, thick-cut. Best for tawa fry or curry.', weights:['250g','500g','1kg'], discount:20 },
+  { id:8, name:'Mackerel (Bangda)', icon:'🐟', category:'fish', weight:'500g', price:220, origPrice:280, rating:4.5, reviews:198, badge:'', desc:'Fresh Bangda, cleaned. Affordable and high in Omega-3.', weights:['500g','1kg','2kg'], discount:21 },
+  { id:9, name:'Flower Shrimp', icon:'🦐', category:'prawn', weight:'250g', price:340, origPrice:420, rating:4.7, reviews:134, badge:'new', desc:'Delicate flower shrimp. Perfect for biryani and pasta.', weights:['250g','500g'], discount:19 },
+  { id:10, name:'Marinated Fish Tikka', icon:'🍱', category:'ready', weight:'400g', price:320, origPrice:400, rating:4.9, reviews:445, badge:'bestseller', desc:'Chef-marinated fish tikka pieces. Just grill, fry, or bake! No prep needed.', weights:['400g','800g'], discount:20 },
+  { id:11, name:'Goan Fish Curry Paste', icon:'🌶️', category:'marinated', weight:'200g', price:180, origPrice:220, rating:4.6, reviews:89, badge:'new', desc:'Authentic Goan spice paste. Add fish, cook 20 minutes – done!', weights:['200g','500g'], discount:18 },
+  { id:12, name:'Octopus Tentacles', icon:'🐙', category:'squid', weight:'300g', price:420, origPrice:520, rating:4.5, reviews:63, badge:'', desc:'Cleaned octopus tentacles. Excellent for grilling and Mediterranean dishes.', weights:['300g','500g'], discount:19 },
+  { id:13, name:'Hilsa Fish (Ilish)', icon:'🐟', category:'fish', weight:'500g', price:560, origPrice:700, rating:4.8, reviews:178, badge:'fresh', desc:'Premium Hilsa – the king of fish. Rich, oily and full of flavour.', weights:['500g','1kg'], discount:20 },
+  { id:14, name:'Ready Prawn Biryani Kit', icon:'🍱', category:'ready', weight:'600g', price:399, origPrice:499, rating:4.8, reviews:321, badge:'bestseller', desc:'All ingredients packed with fresh prawns. Restaurant biryani in 30 minutes.', weights:['600g (2 portions)','1.2kg (4 portions)'], discount:20 },
+  { id:15, name:'Crab Masala Paste', icon:'🌶️', category:'marinated', weight:'200g', price:200, origPrice:250, rating:4.7, reviews:112, badge:'', desc:'Spicy crab masala paste. Add fresh crab and transform your dinner.', weights:['200g','400g'], discount:20 },
+  { id:16, name:'Mixed Seafood Pack', icon:'🌊', category:'ready', weight:'1kg', price:699, origPrice:900, rating:4.9, reviews:267, badge:'bestseller', desc:'A mix of prawns, fish, squid & crab – perfect for seafood lovers. Best value!', weights:['1kg','2kg'], discount:22 },
+];
+
+let cart = [];
+let wishlist = [];
+let filteredProducts = [...products];
+let activeCategory = 'all';
+let activePill = 'all';
+
+// ── RENDER PRODUCTS ───────────────────────────────────
+function renderProducts(list) {
+  const grid = document.getElementById('productGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)"><div style="font-size:3rem">🐠</div><p>No products found. Try a different search.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const inCart = cart.find(c => c.id === p.id);
+    const inWish = wishlist.includes(p.id);
+    return `
+    <div class="product-card" onclick="openModal(${p.id})">
+      ${p.badge ? `<div class="product-badge ${p.badge}">${p.badge==='bestseller'?'⭐ Bestseller':p.badge==='new'?'🆕 New':'🌊 Fresh'}</div>` : ''}
+      <button class="wishlist-btn ${inWish?'active':''}" onclick="toggleWish(event,${p.id})">
+        ${inWish?'❤️':'🤍'}
+      </button>
+      <div class="product-img-wrap">${p.photos && p.photos.length ? `<img src="${p.photos[0]}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">` : p.icon}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-weight">📦 ${p.weight} | 🏷️ ${p.discount}% off</div>
+        <div class="product-rating">
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+          <span style="font-weight:600;font-size:0.85rem">${p.rating}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-footer">
+          <div class="price-wrap">
+            <span class="price">₹${p.price}</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="price-orig">₹${p.origPrice}</span>
+              <span class="discount">Save ₹${p.origPrice - p.price}</span>
+            </div>
+          </div>
+          ${inCart
+            ? `<div class="qty-control" onclick="event.stopPropagation()">
+                <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+                <span class="qty-num">${inCart.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+              </div>`
+            : `<button class="add-btn" onclick="addToCartQuick(event,${p.id})">+</button>`
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── FILTERS ───────────────────────────────────────────
+function filterCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function filterProducts() {
+  applyFilters();
+}
+
+function sortPill(type, el) {
+  activePill = type;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function sortProducts(val) {
+  applyFilters(val);
+}
+
+function applyFilters(sortVal) {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  let list = products.filter(p => {
+    const catMatch = activeCategory === 'all' || p.category === activeCategory;
+    const searchMatch = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+    const pillMatch = activePill === 'all' || p.badge === activePill;
+    return catMatch && searchMatch && pillMatch;
+  });
+
+  const sort = sortVal || document.querySelector('.sort-select').value;
+  if (sort === 'price-low') list.sort((a,b) => a.price-b.price);
+  else if (sort === 'price-high') list.sort((a,b) => b.price-a.price);
+  else if (sort === 'rating') list.sort((a,b) => b.rating-a.rating);
+
+  filteredProducts = list;
+  renderProducts(list);
+}
+
+// ── CART ──────────────────────────────────────────────
+function addToCartQuick(e, id) {
+  e.stopPropagation();
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1, selectedWeight: p.weights[1] || p.weights[0] });
+  updateCartUI();
+  showToast(`✅ ${p.name} added to cart!`);
+  renderProducts(filteredProducts);
+}
+
+function addToCart(id, weight) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty++; existing.selectedWeight = weight; }
+  else cart.push({ ...p, qty: 1, selectedWeight: weight });
+  updateCartUI();
+  showToast(`✅ ${p.name} added to cart!`);
+  closeModalDirect();
+  renderProducts(filteredProducts);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderProducts(filteredProducts);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderCartItems();
+  renderProducts(filteredProducts);
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,c) => s+c.price*c.qty, 0);
+  const count = cart.reduce((s,c) => s+c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartSubtotal').textContent = '₹'+total;
+  const delivery = total >= 599 ? 0 : 49;
+  document.getElementById('deliveryFee').textContent = delivery === 0 ? '🎉 Free' : '₹'+delivery;
+  const discount = total >= 599 ? Math.floor(total*0.05) : 0;
+  document.getElementById('cartDiscount').textContent = '-₹'+discount;
+  document.getElementById('cartTotal').textContent = '₹'+(total+delivery-discount);
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🐠</div><p>Your cart is empty!<br>Add some fresh seafood.</p></div>';
+    return;
+  }
+  el.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div class="cart-item-img">${c.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-weight">${c.selectedWeight}</div>
+        <div class="cart-item-price">₹${c.price} × ${c.qty} = ₹${c.price*c.qty}</div>
+        <div class="qty-control" style="margin-top:6px">
+          <button class="qty-btn" style="width:26px;height:26px;font-size:0.8rem" onclick="changeQty(${c.id},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" style="width:26px;height:26px;font-size:0.8rem" onclick="changeQty(${c.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${c.id})">🗑️</button>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+function checkout() {
+  if (!cart.length) { showToast('❗ Cart khali che! Pehla items add karo.'); return; }
+  // Close cart sidebar
+  toggleCart();
+  // Open checkout/payment modal
+  openCheckoutModal();
+}
+
+function openCheckoutModal() {
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const delivery = subtotal >= 599 ? 0 : 49;
+  const total    = subtotal + delivery;
+  // Pre-fill user info if logged in
+  const name  = currentUser ? currentUser.name  : '';
+  const phone = currentUser ? (currentUser.phone || '') : '';
+  const addr  = currentUser ? (currentUser.address || '') : '';
+  document.getElementById('co_name').value    = name;
+  document.getElementById('co_phone').value   = phone;
+  document.getElementById('co_address').value = addr;
+  document.getElementById('co_subtotal').textContent = '₹' + subtotal;
+  document.getElementById('co_delivery').textContent = delivery === 0 ? '🎉 FREE' : '₹' + delivery;
+  document.getElementById('co_total').textContent    = '₹' + total;
+  // Render cart summary
+  document.getElementById('co_items').innerHTML = cart.map(c =>
+    `<div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:4px 0;border-bottom:1px solid #f0f0f0">
+      <span>${c.name} (${c.selectedWeight}) ×${c.qty}</span>
+      <span style="font-weight:600">₹${c.price * c.qty}</span>
+    </div>`).join('');
+  // Reset payment selection
+  selectPayment('cod');
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckoutModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectPayment(method) {
+  document.querySelectorAll('.pay-option').forEach(el => el.classList.remove('selected'));
+  document.getElementById('pay_' + method).classList.add('selected');
+  document.getElementById('upi_section').style.display   = method === 'upi'  ? 'block' : 'none';
+  document.getElementById('card_section').style.display  = method === 'card' ? 'block' : 'none';
+  document.getElementById('selectedPayMethod').value = method;
+}
+
+function placeOrder() {
+  const name    = document.getElementById('co_name').value.trim();
+  const phone   = document.getElementById('co_phone').value.trim();
+  const address = document.getElementById('co_address').value.trim();
+  const method  = document.getElementById('selectedPayMethod').value;
+
+  if (!name)    { showToast('❗ Name enter karo'); document.getElementById('co_name').focus(); return; }
+  if (!phone || phone.length < 10) { showToast('❗ Valid phone number enter karo'); document.getElementById('co_phone').focus(); return; }
+  if (!address) { showToast('❗ Delivery address enter karo'); document.getElementById('co_address').focus(); return; }
+
+  if (method === 'upi') {
+    const upi = document.getElementById('upi_id').value.trim();
+    if (!upi || !upi.includes('@')) { showToast('❗ Valid UPI ID enter karo (e.g. name@upi)'); return; }
+  }
+  if (method === 'card') {
+    const card = document.getElementById('card_num').value.trim();
+    if (!card || card.length < 16) { showToast('❗ Valid card number enter karo'); return; }
+  }
+
+  // Save address to user profile
+  if (currentUser) {
+    currentUser.name    = name;
+    currentUser.phone   = phone;
+    currentUser.address = address;
+    renderHeaderUser();
+  }
+
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const delivery = subtotal >= 599 ? 0 : 49;
+  const total    = subtotal + delivery;
+  const itemsStr = cart.map(c => c.name + ' (' + c.selectedWeight + ') ×' + c.qty).join(', ');
+  const newId    = 'AF' + Date.now().toString().slice(-5);
+  const now      = new Date();
+  const dateStr  = now.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+  const payLabel = method === 'cod' ? 'Cash on Delivery' : method === 'upi' ? 'UPI' : 'Card';
+
+  const newOrder = {
+    id: newId,
+    customer: name,
+    phone: phone,
+    email: currentUser ? currentUser.email : phone + '@guest.com',
+    items: itemsStr,
+    amount: total,
+    date: dateStr,
+    status: 'pending',
+    deliveryBoy: '',
+    address: address,
+    paymentMethod: payLabel,
+    placedAt: now.toISOString()
+  };
+
+  ordersData.unshift(newOrder);
+  const cust = customersData.find(c => c.email === newOrder.email);
+  if (cust) { cust.orders++; cust.spent += total; }
+
+  // Show processing for UPI/Card
+  if (method !== 'cod') {
+    const btn = document.getElementById('placeOrderBtn');
+    btn.textContent = '⏳ Processing payment...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✅ Place Order';
+      btn.disabled = false;
+      cart = [];
+      updateCartUI();
+      closeCheckoutModal();
+      showOrderConfirmModal(newOrder);
+    }, 1800);
+  } else {
+    cart = [];
+    updateCartUI();
+    closeCheckoutModal();
+    showOrderConfirmModal(newOrder);
+  }
+}
+
+function showOrderConfirmModal(order) {
+  document.getElementById('orderConfirmId').textContent    = '#' + order.id;
+  document.getElementById('orderConfirmItems').textContent = order.items;
+  document.getElementById('orderConfirmAmt').textContent   = '₹' + order.amount;
+  document.getElementById('orderConfirmAddr').textContent  = order.address;
+  document.getElementById('orderConfirmPay').textContent   = order.paymentMethod || 'Cash on Delivery';
+  document.getElementById('orderConfirmModal').classList.add('open');
+}
+function closeOrderConfirm() {
+  document.getElementById('orderConfirmModal').classList.remove('open');
+}
+
+function formatCard(input) {
+  let val = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = val.replace(/(.{4})/g,'$1 ').trim();
+}
+
+// ── WISHLIST ──────────────────────────────────────────
+function toggleWish(e, id) {
+  e.stopPropagation();
+  const p = products.find(x => x.id === id);
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(w => w !== id);
+    showToast(`💔 ${p.name} removed from wishlist`);
+  } else {
+    wishlist.push(id);
+    showToast(`❤️ ${p.name} saved to wishlist!`);
+  }
+  renderProducts(filteredProducts);
+}
+
+// ── MODAL ──────────────────────────────────────────────
+let modalSelectedWeight = '';
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  modalSelectedWeight = p.weights[1] || p.weights[0];
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-icon">${p.photos && p.photos.length ? `<img src="${p.photos[0]}" style="width:120px;height:120px;object-fit:cover;border-radius:16px;margin:0 auto;display:block">` : p.icon}</div>
+    <h2 class="modal-title">${p.name}</h2>
+    <p class="modal-sub">${p.desc}</p>
+    <div class="modal-rating">
+      <span class="stars">⭐⭐⭐⭐⭐</span>
+      <strong>${p.rating}</strong>
+      <span style="color:var(--muted)">(${p.reviews} reviews)</span>
+      ${p.badge ? `<span class="product-badge ${p.badge}" style="position:static;margin-left:8px">${p.badge}</span>` : ''}
+    </div>
+    <div class="modal-price">₹${p.price} <span style="font-size:1rem;color:var(--muted);text-decoration:line-through;font-weight:400">₹${p.origPrice}</span> <span style="font-size:0.9rem;color:var(--coral);font-weight:600">Save ${p.discount}%</span></div>
+    <p style="font-weight:600;margin-bottom:0.5rem;color:var(--deep)">Choose Weight:</p>
+    <div class="weight-options">
+      ${p.weights.map((w,i) => `<span class="weight-opt ${i===1||i===0?'active':''}" onclick="selectWeight(this,'${w}')">${w}</span>`).join('')}
+    </div>
+    <div class="modal-actions">
+      <button class="modal-add-btn" onclick="addToCart(${p.id},modalSelectedWeight)">🛒 Add to Cart</button>
+      <button class="modal-wish-btn" onclick="toggleWish(event,${p.id})">${wishlist.includes(p.id)?'❤️':'🤍'}</button>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #eee;font-size:0.85rem;color:var(--muted)">
+      ✅ FSSAI Certified &nbsp;|&nbsp; ❄️ Cold Packed &nbsp;|&nbsp; 🚚 Same Day Delivery &nbsp;|&nbsp; 🔄 Freshness Guarantee
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function selectWeight(el, w) {
+  document.querySelectorAll('.weight-opt').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  modalSelectedWeight = w;
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ── TOAST ──────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show','success');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── NEWSLETTER ────────────────────────────────────────
+function subscribeNewsletter() {
+  const input = document.querySelector('.newsletter-input');
+  if (!input.value.includes('@')) { showToast('❗ Please enter a valid email'); return; }
+  showToast('🎉 Subscribed! Welcome to AquaFresh family!');
+  input.value = '';
+}
+
+// ── SCROLL ─────────────────────────────────────────────
+function scrollTo(selector) {
+  document.querySelector(selector).scrollIntoView({ behavior:'smooth' });
+}
+
+// ── AUTH SYSTEM ───────────────────────────────────────
+let currentUser = null;
+
+// Demo users db
+const usersDb = [
+  { email:'user@test.com', password:'test123', name:'Demo User', phone:'9876543210', city:'Veraval' }
+];
+
+function openLogin() {
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAuth() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeAuthOutside(e) {
+  if (e.target === document.getElementById('authOverlay')) closeAuth();
+}
+
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.getElementById(tab+'Tab').classList.add('active');
+  document.getElementById(tab+'Form').classList.add('active');
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  let valid = true;
+
+  document.getElementById('loginEmailErr').textContent = '';
+  document.getElementById('loginPassErr').textContent = '';
+
+  if (!email) { document.getElementById('loginEmailErr').textContent = 'Please enter email or mobile'; valid=false; }
+  if (!pass) { document.getElementById('loginPassErr').textContent = 'Please enter password'; valid=false; }
+  if (!valid) return;
+
+  const user = usersDb.find(u => u.email === email && u.password === pass);
+  if (!user && !(email === 'user@test.com' && pass === 'test123')) {
+    // Accept any filled credentials for demo
+    if (email.length > 3 && pass.length >= 6) {
+      currentUser = { name: email.split('@')[0] || 'Customer', email };
+      loginSuccess();
+    } else {
+      document.getElementById('loginPassErr').textContent = 'Invalid credentials. (Demo: user@test.com / test123)';
+    }
+    return;
+  }
+  currentUser = user || { name: email.split('@')[0], email };
+  loginSuccess();
+}
+
+function doSignup() {
+  const first = document.getElementById('signupFirst').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  let valid = true;
+
+  document.getElementById('signupEmailErr').textContent = '';
+  document.getElementById('signupPassErr').textContent = '';
+
+  if (!email.includes('@')) { document.getElementById('signupEmailErr').textContent = 'Please enter a valid email'; valid=false; }
+  if (pass.length < 6) { document.getElementById('signupPassErr').textContent = 'Password must be at least 6 characters'; valid=false; }
+  if (!valid) return;
+
+  const name = (first || email.split('@')[0]);
+  usersDb.push({ email, password: pass, name, phone:'', city: document.getElementById('signupCity').value });
+  currentUser = { name, email };
+  loginSuccess();
+}
+
+function loginSuccess() {
+  closeAuth();
+  renderHeaderUser();
+  showToast(`🎉 Welcome, ${currentUser.name}! Happy shopping!`);
+}
+
+function socialLogin(provider) {
+  currentUser = { name: provider+' User', email: provider.toLowerCase()+'@social.com' };
+  loginSuccess();
+}
+
+function renderHeaderUser() {
+  const area = document.getElementById('headerUserArea');
+  if (currentUser) {
+    const initials = currentUser.name.slice(0,2).toUpperCase();
+    const isDelivery = currentUser.role === 'delivery';
+    area.innerHTML = `
+      <div class="user-pill">
+        <div style="width:28px;height:28px;border-radius:50%;background:${isDelivery?'var(--ocean)':'var(--aqua)'};display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:white">${initials}</div>
+        ${currentUser.name.split(' ')[0]}
+        ${isDelivery ? '<span style="font-size:0.65rem;background:var(--aqua);color:var(--deep);padding:1px 6px;border-radius:50px;font-weight:700;margin-left:2px">DELIVERY</span>' : ''}
+        <div class="user-dropdown">
+          ${isDelivery ? `
+            <a class="user-dropdown-item" onclick="openDeliveryDashboard()">🚚 My Deliveries</a>
+            <a class="user-dropdown-item" onclick="openMyProfile()">👤 My Profile</a>
+          ` : `
+            <a class="user-dropdown-item" onclick="openMyOrders()">📦 My Orders</a>
+            <a class="user-dropdown-item" onclick="openMyProfile()">👤 My Profile</a>
+            <a class="user-dropdown-item" href="#">❤️ Wishlist</a>
+            <a class="user-dropdown-item" href="#">📍 Addresses</a>
+          `}
+          <hr class="user-dropdown-divider">
+          <a class="user-dropdown-item" onclick="openLogin();setTimeout(()=>switchAuthTab('admin'),50)">🛡️ Admin Login</a>
+          <hr class="user-dropdown-divider">
+          <a class="user-dropdown-item danger" onclick="doLogout()">🚪 Logout</a>
+        </div>
+      </div>`;
+  } else {
+    area.innerHTML = `<button class="btn-login-header" onclick="openLogin()">👤 Login</button>`;
+  }
+}
+
+
+function doLogout() {
+  currentUser = null;
+  renderHeaderUser();
+  showToast('👋 Logged out. See you soon!');
+}
+
+function showForgot() {
+  showToast('📧 Password reset link sent to your email!');
+}
+
+// ── ADMIN LOGIN ───────────────────────────────────────
+// ── DELIVERY BOY AUTH ─────────────────────────────────
+let deliveryBoysDb = [
+  { id:1, name:'Bhavesh Parmar', phone:'9876011111', zone:'North Veraval', password:'delivery1', status:'active', ordersToday:8 },
+  { id:2, name:'Kiran Solanki',  phone:'9876022222', zone:'South Veraval', password:'delivery2', status:'active', ordersToday:6 },
+  { id:3, name:'Nitin Rathod',   phone:'9876033333', zone:'Port Area',     password:'delivery3', status:'enroute',ordersToday:11},
+  { id:4, name:'Suresh Bhai',    phone:'9876044444', zone:'Darbargadh',    password:'delivery4', status:'offduty',ordersToday:0 },
+];
+
+function switchDboyTab(tab) {
+  document.querySelectorAll('.dboy-subform').forEach(f=>f.style.display='none');
+  document.querySelectorAll('#dbLoginTab,#dbSignupTab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(tab+'Form').style.display='block';
+  document.getElementById(tab+'Tab').classList.add('active');
+}
+
+function doDeliveryLogin() {
+  const phone = document.getElementById('dbPhone').value.trim().replace(/\s/g,'');
+  const pass  = document.getElementById('dbPass').value;
+  document.getElementById('dbPhoneErr').textContent='';
+  document.getElementById('dbPassErr').textContent='';
+  if(!phone){document.getElementById('dbPhoneErr').textContent='Enter mobile number';return;}
+  if(!pass) {document.getElementById('dbPassErr').textContent='Enter password';return;}
+  const boy = deliveryBoysDb.find(b=>b.phone.replace(/\s/g,'')===phone && b.password===pass);
+  if(!boy){document.getElementById('dbPassErr').textContent='❌ Invalid credentials';return;}
+  currentUser = {name:boy.name, phone:boy.phone, role:'delivery', boyId:boy.id, zone:boy.zone, email:boy.phone+'@delivery.aquafresh'};
+  closeAuth();
+  renderHeaderUser();
+  showToast('🚚 Welcome, '+boy.name+'! Ready for deliveries.');
+}
+
+function doDeliverySignup() {
+  const name  = document.getElementById('dbName').value.trim();
+  const phone = document.getElementById('dbRegPhone').value.trim().replace(/\s/g,'');
+  const zone  = document.getElementById('dbZone').value.trim();
+  const pass  = document.getElementById('dbRegPass').value;
+  const pass2 = document.getElementById('dbRegPass2').value;
+  const err   = document.getElementById('dbRegErr');
+  err.textContent='';
+  if(!name||!phone||!zone||!pass){err.textContent='❗ Please fill all fields';return;}
+  if(pass.length<6){err.textContent='❗ Password must be at least 6 characters';return;}
+  if(pass!==pass2){err.textContent='❗ Passwords do not match';return;}
+  if(deliveryBoysDb.find(b=>b.phone.replace(/\s/g,'')===phone)){err.textContent='❗ Mobile already registered';return;}
+  const newBoy = {id:Date.now(),name,phone,zone,password:pass,status:'active',ordersToday:0};
+  deliveryBoysDb.push(newBoy);
+  // Also add to deliveryBoys array used by admin
+  deliveryBoys.push({id:newBoy.id,name,phone,zone,ordersToday:0,status:'active'});
+  currentUser = {name,phone,role:'delivery',boyId:newBoy.id,zone,email:phone+'@delivery.aquafresh'};
+  closeAuth();
+  renderHeaderUser();
+  showToast('✅ Registered! Welcome to AquaFresh delivery team, '+name+'!');
+}
+
+// ── DELIVERY BOY DASHBOARD ─────────────────────────────
+function openDeliveryDashboard() {
+  document.getElementById('deliveryDashboard').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderDeliveryDashboard();
+}
+function closeDeliveryDashboard() {
+  document.getElementById('deliveryDashboard').classList.remove('open');
+  document.body.style.overflow='';
+}
+function renderDeliveryDashboard() {
+  if(!currentUser||currentUser.role!=='delivery') return;
+  const boy = deliveryBoysDb.find(b=>b.id===currentUser.boyId);
+  if(!boy) return;
+  // Update header info
+  document.getElementById('ddName').textContent   = boy.name;
+  document.getElementById('ddZone').textContent   = boy.zone;
+  document.getElementById('ddStatus').textContent = boy.status==='active'?'🟢 Active':boy.status==='enroute'?'🚚 En Route':'💤 Off Duty';
+  // My assigned orders
+  const myOrders = ordersData.filter(o=>o.deliveryBoy===boy.name);
+  const pending  = myOrders.filter(o=>o.status==='processing'||o.status==='pending');
+  const done     = myOrders.filter(o=>o.status==='delivered');
+  document.getElementById('ddPendingCount').textContent = pending.length;
+  document.getElementById('ddDoneCount').textContent    = done.length;
+  document.getElementById('ddTotalCount').textContent   = myOrders.length;
+  // Render pending deliveries
+  const list = document.getElementById('ddOrderList');
+  list.innerHTML = pending.length === 0
+    ? '<div style="text-align:center;padding:2rem;color:rgba(255,255,255,0.3)">🎉 No pending deliveries!</div>'
+    : pending.map(o=>`
+      <div class="dd-order-card">
+        <div class="dd-order-header">
+          <span class="dd-order-id">#${o.id}</span>
+          <span class="status-badge ${o.status}">${o.status}</span>
+        </div>
+        <div class="dd-order-customer">👤 ${o.customer} &nbsp;|&nbsp; 📱 ${o.phone}</div>
+        <div class="dd-order-items">🐟 ${o.items}</div>
+        <div class="dd-order-addr">📍 ${o.address||'Address not provided'}</div>
+        <div class="dd-order-amount">💰 ₹${o.amount}</div>
+        <div class="dd-order-actions">
+          <button class="dd-btn pickup" onclick="markPickedUp('${o.id}')">📦 Picked Up</button>
+          <button class="dd-btn deliver" onclick="markDelivered('${o.id}')">✅ Mark Delivered</button>
+        </div>
+      </div>`).join('');
+  // Render history
+  const hist = document.getElementById('ddHistoryList');
+  hist.innerHTML = done.length===0
+    ? '<div style="text-align:center;padding:1rem;color:rgba(255,255,255,0.3)">No deliveries yet</div>'
+    : done.map(o=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">
+        <div>
+          <div style="font-weight:600;font-size:0.88rem">#${o.id} — ${o.customer}</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">${o.date} | ${o.items.split(',')[0]}...</div>
+        </div>
+        <div style="text-align:right">
+          <div style="color:var(--aqua);font-weight:700">₹${o.amount}</div>
+          <span class="status-badge delivered" style="font-size:0.65rem">Delivered</span>
+        </div>
+      </div>`).join('');
+}
+
+function markPickedUp(orderId) {
+  const o = ordersData.find(x=>x.id===orderId);
+  if(o){ o.status='processing'; showToast('📦 Order #'+orderId+' picked up!'); renderDeliveryDashboard(); }
+}
+function markDelivered(orderId) {
+  const o = ordersData.find(x=>x.id===orderId);
+  if(!o) return;
+  o.status='delivered';
+  const boy = deliveryBoysDb.find(b=>b.id===currentUser.boyId);
+  if(boy) boy.ordersToday++;
+  showToast('✅ Order #'+orderId+' delivered successfully! 🎉');
+  renderDeliveryDashboard();
+}
+function updateMyStatus(status) {
+  const boy = deliveryBoysDb.find(b=>b.id===currentUser.boyId);
+  const ab   = deliveryBoys.find(b=>b.id===currentUser.boyId);
+  if(boy) boy.status=status;
+  if(ab)  ab.status=status;
+  document.getElementById('ddStatus').textContent = status==='active'?'🟢 Active':status==='enroute'?'🚚 En Route':'💤 Off Duty';
+  showToast('Status updated: '+status);
+}
+
+// ── MY ORDERS (Customer) ───────────────────────────────
+function openMyOrders() {
+  document.getElementById('myOrdersModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderMyOrders();
+}
+function closeMyOrders() {
+  document.getElementById('myOrdersModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function renderMyOrders() {
+  if(!currentUser) return;
+  const myOrders = ordersData.filter(o=>o.email===currentUser.email||o.customer===currentUser.name);
+  const list = document.getElementById('myOrdersList');
+  list.innerHTML = myOrders.length===0
+    ? '<div style="text-align:center;padding:3rem;color:var(--muted)"><div style="font-size:3rem;margin-bottom:1rem">🐠</div><p>No orders yet! Shop now.</p></div>'
+    : myOrders.map(o=>`
+      <div class="my-order-card">
+        <div class="my-order-header">
+          <div>
+            <div class="my-order-id">#${o.id}</div>
+            <div class="my-order-date">${o.date}</div>
+          </div>
+          <span class="status-badge ${o.status}">${o.status==='pending'?'⏳ Pending':o.status==='processing'?'🚚 On the way':o.status==='delivered'?'✅ Delivered':'❌ Cancelled'}</span>
+        </div>
+        <div class="my-order-items">🐟 ${o.items}</div>
+        ${o.deliveryBoy?`<div style="font-size:0.82rem;color:var(--muted);margin:0.4rem 0">🚚 Delivery by: <strong>${o.deliveryBoy}</strong></div>`:''}
+        <div class="my-order-footer">
+          <span class="my-order-amount">₹${o.amount}</span>
+          ${o.status==='delivered'?'<button class="btn-primary" style="padding:8px 16px;font-size:0.8rem" onclick="reorderItems(\''+o.id+'\')">🔄 Reorder</button>':''}
+          ${o.status==='pending'?'<button style="padding:8px 16px;font-size:0.8rem;border-radius:50px;background:rgba(255,107,107,0.15);border:1px solid var(--coral);color:var(--coral);cursor:pointer" onclick="cancelMyOrder(\''+o.id+'\')">Cancel</button>':''}
+        </div>
+      </div>`).join('');
+}
+function cancelMyOrder(id) {
+  if(!confirm('Cancel this order?')) return;
+  const o=ordersData.find(x=>x.id===id);
+  if(o&&o.status==='pending'){o.status='cancelled';showToast('❌ Order #'+id+' cancelled');renderMyOrders();}
+  else showToast('❗ Cannot cancel this order');
+}
+function reorderItems(id) {
+  const o=ordersData.find(x=>x.id===id);
+  if(!o){showToast('❗ Order not found');return;}
+  showToast('🛒 Items added back to cart!');
+  closeMyOrders();
+}
+
+// ── MY PROFILE ────────────────────────────────────────
+function openMyProfile() {
+  if(!currentUser) return;
+  openGenericModal('👤 My Profile',`
+    <div style="display:grid;gap:0.9rem">
+      <div><label class="edit-field-label">Full Name</label><input class="admin-input" id="prof_name" value="${currentUser.name||''}"></div>
+      <div><label class="edit-field-label">Email</label><input class="admin-input" id="prof_email" value="${currentUser.email||''}"></div>
+      <div><label class="edit-field-label">Phone</label><input class="admin-input" id="prof_phone" value="${currentUser.phone||''}"></div>
+      <div><label class="edit-field-label">Delivery Address</label><input class="admin-input" id="prof_addr" value="${currentUser.address||''}"></div>
+    </div>`,()=>{
+    currentUser.name  = document.getElementById('prof_name').value;
+    currentUser.email = document.getElementById('prof_email').value;
+    currentUser.phone = document.getElementById('prof_phone').value;
+    currentUser.address = document.getElementById('prof_addr').value;
+    showToast('✅ Profile updated!');
+    renderHeaderUser();
+    closeGenericModal();
+  });
+}
+
+function openAdminLogin() {
+  openLogin();
+  setTimeout(() => switchAuthTab('admin'), 50);
+}
+
+function closeAdminLogin() {
+  closeAuth();
+}
+
+function doAdminLogin() {
+  const user = document.getElementById('adminUser').value.trim();
+  const pass = document.getElementById('adminPass').value;
+  const err  = document.getElementById('adminLoginErr');
+  err.textContent = '';
+
+  if (user === 'admin' && pass === 'aquafresh123') {
+    closeAuth();
+    openAdminPanel();
+  } else {
+    err.textContent = '❌ Invalid credentials. Try admin / aquafresh123';
+  }
+}
+
+// ── ADMIN PANEL ───────────────────────────────────────
+function openAdminPanel() {
+  document.getElementById('adminPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderAdminDashboard();
+}
+
+function closeAdminPanel() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function adminNav(page, el) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if (el) el.classList.add('active');
+  else {
+    document.querySelectorAll('.admin-nav-item').forEach(n => {
+      if (n.textContent.toLowerCase().includes(page)) n.classList.add('active');
+    });
+  }
+  if (page === 'orders') renderAdminOrders();
+  if (page === 'products') renderAdminProducts();
+  if (page === 'customers') renderAdminCustomers();
+  if (page === 'inventory') renderAdminInventory();
+  if (page === 'delivery') renderDeliveryPage();
+  if (page === 'offers') renderAdminCoupons();
+}
+
+function renderAdminDashboard() {
+  const sales = [28400,35200,41000,38500,52000,44500,48250];
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const max = Math.max(...sales);
+  const chart = document.getElementById('salesChart');
+  if(chart) chart.innerHTML = sales.map((v,i)=>`
+    <div class="chart-bar-item">
+      <div class="chart-bar-val">₹${Math.round(v/1000)}k</div>
+      <div class="chart-bar" style="height:${Math.round((v/max)*100)}px"></div>
+      <div class="chart-bar-label">${days[i]}</div>
+    </div>`).join('');
+}
+
+// ── ORDERS DATA ───────────────────────────────────────
+let ordersData = [
+  { id:'AF2401', customer:'Rajan Patel', phone:'9876541111', items:'Pomfret 1kg, Prawns 500g', amount:1170, date:'21 Mar 2026', status:'processing', deliveryBoy:'' },
+  { id:'AF2400', customer:'Priya Shah',  phone:'9876542222', items:'Mixed Pack 1kg', amount:699, date:'21 Mar 2026', status:'delivered', deliveryBoy:'Bhavesh Parmar' },
+  { id:'AF2399', customer:'Suresh Kumar',phone:'9876543333', items:'Tiger Prawns 500g × 2', amount:1040, date:'20 Mar 2026', status:'delivered', deliveryBoy:'Kiran Solanki' },
+  { id:'AF2398', customer:'Meena Desai', phone:'9876544444', items:'Fish Tikka, Surmai 500g', amount:800, date:'20 Mar 2026', status:'pending', deliveryBoy:'' },
+  { id:'AF2397', customer:'Hemant Bhai', phone:'9876545555', items:'King Lobster Large', amount:1200, date:'19 Mar 2026', status:'delivered', deliveryBoy:'Nitin Rathod' },
+  { id:'AF2396', customer:'Nisha Agarwal',phone:'9876546666',items:'Rohu 1kg, Squid 300g', amount:520, date:'19 Mar 2026', status:'cancelled', deliveryBoy:'' },
+];
+
+function renderAdminOrders() {
+  const statusFilter = (document.getElementById('orderFilterStatus')||{}).value || 'all';
+  const search = ((document.getElementById('orderSearch')||{}).value || '').toLowerCase();
+  let list = ordersData.filter(o => {
+    const sm = statusFilter==='all' || o.status===statusFilter;
+    const qm = !search || o.id.toLowerCase().includes(search) || o.customer.toLowerCase().includes(search);
+    return sm && qm;
+  });
+  const tbody = document.getElementById('ordersTableBody');
+  if(!tbody) return;
+  tbody.innerHTML = list.map(o => `<tr>
+    <td><strong>#${o.id}</strong></td>
+    <td><div style="font-weight:600">${o.customer}</div><div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">${o.phone}</div></td>
+    <td style="max-width:150px;font-size:0.8rem">${o.items}</td>
+    <td><strong>₹${o.amount}</strong></td>
+    <td>${o.date}</td>
+    <td>${o.deliveryBoy ? `<span style="color:var(--aqua);font-size:0.82rem">🚚 ${o.deliveryBoy}</span>` : '<span style="color:rgba(255,255,255,0.3);font-size:0.78rem">Not assigned</span>'}</td>
+    <td>
+      <select class="admin-select" style="font-size:0.75rem;padding:4px 8px" onchange="updateOrderStatus('${o.id}',this.value)">
+        <option value="pending" ${o.status==='pending'?'selected':''}>⏳ Pending</option>
+        <option value="processing" ${o.status==='processing'?'selected':''}>🔄 Processing</option>
+        <option value="delivered" ${o.status==='delivered'?'selected':''}>✅ Delivered</option>
+        <option value="cancelled" ${o.status==='cancelled'?'selected':''}>❌ Cancelled</option>
+      </select>
+    </td>
+    <td style="display:flex;gap:4px;flex-wrap:wrap">
+      <button class="admin-btn primary" style="padding:4px 8px;font-size:0.7rem" onclick="openEditOrderModal('${o.id}')">✏️ Edit</button>
+      <button class="admin-btn danger" style="padding:4px 8px;font-size:0.7rem" onclick="deleteOrder('${o.id}')">🗑️</button>
+    </td>
+  </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:rgba(255,255,255,0.3);padding:2rem">No orders found</td></tr>';
+}
+
+function updateOrderStatus(id, status) {
+  const o = ordersData.find(x=>x.id===id);
+  if(o){ o.status=status; showToast(`📦 Order #${id} → ${status}`); renderAdminOrders(); }
+}
+
+function deleteOrder(id) {
+  if(!confirm('Delete order #'+id+'?')) return;
+  ordersData = ordersData.filter(x=>x.id!==id);
+  showToast('🗑️ Order #'+id+' deleted');
+  renderAdminOrders(); updateAssignSelects();
+}
+
+function openAddOrderModal() { openGenericModal('Add New Order', `
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Customer Name</label><input class="admin-input" id="mo_cust" placeholder="Rajan Patel"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="mo_phone" placeholder="9876543210"></div>
+    <div><label class="edit-field-label">Items</label><input class="admin-input" id="mo_items" placeholder="Pomfret 1kg, Prawns 500g"></div>
+    <div><label class="edit-field-label">Amount (₹)</label><input class="admin-input" type="number" id="mo_amt" placeholder="1200"></div>
+    <div><label class="edit-field-label">Status</label>
+      <select class="admin-input admin-select" id="mo_status">
+        <option value="pending">⏳ Pending</option><option value="processing">🔄 Processing</option>
+        <option value="delivered">✅ Delivered</option><option value="cancelled">❌ Cancelled</option>
+      </select></div>
+  </div>`, () => {
+  const cust=document.getElementById('mo_cust').value.trim();
+  if(!cust){showToast('❗ Enter customer name');return;}
+  const newId = 'AF' + (Date.now()+'').slice(-4);
+  ordersData.unshift({id:newId,customer:cust,phone:document.getElementById('mo_phone').value,
+    items:document.getElementById('mo_items').value,amount:parseInt(document.getElementById('mo_amt').value)||0,
+    date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),
+    status:document.getElementById('mo_status').value,deliveryBoy:''});
+  showToast('✅ Order #'+newId+' created!');
+  renderAdminOrders(); updateAssignSelects(); closeGenericModal();
+}); }
+
+function openEditOrderModal(id) {
+  const o = ordersData.find(x=>x.id===id);
+  if(!o) return;
+  openGenericModal('Edit Order #'+id, `
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Customer Name</label><input class="admin-input" id="eo_cust" value="${o.customer}"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="eo_phone" value="${o.phone}"></div>
+    <div><label class="edit-field-label">Items</label><input class="admin-input" id="eo_items" value="${o.items}"></div>
+    <div><label class="edit-field-label">Amount (₹)</label><input class="admin-input" type="number" id="eo_amt" value="${o.amount}"></div>
+    <div><label class="edit-field-label">Status</label>
+      <select class="admin-input admin-select" id="eo_status">
+        <option value="pending" ${o.status==='pending'?'selected':''}>⏳ Pending</option>
+        <option value="processing" ${o.status==='processing'?'selected':''}>🔄 Processing</option>
+        <option value="delivered" ${o.status==='delivered'?'selected':''}>✅ Delivered</option>
+        <option value="cancelled" ${o.status==='cancelled'?'selected':''}>❌ Cancelled</option>
+      </select></div>
+    <div><label class="edit-field-label">Delivery Boy</label><input class="admin-input" id="eo_dboy" value="${o.deliveryBoy}"></div>
+  </div>`, () => {
+    o.customer=document.getElementById('eo_cust').value;
+    o.phone=document.getElementById('eo_phone').value;
+    o.items=document.getElementById('eo_items').value;
+    o.amount=parseInt(document.getElementById('eo_amt').value)||o.amount;
+    o.status=document.getElementById('eo_status').value;
+    o.deliveryBoy=document.getElementById('eo_dboy').value;
+    showToast('✅ Order #'+id+' updated!');
+    renderAdminOrders(); closeGenericModal();
+  });
+}
+
+// ── CUSTOMERS DATA ─────────────────────────────────────
+let customersData = [
+  { id:1, name:'Rajan Patel',  email:'rajan@gmail.com',  phone:'9876541111', city:'Surat',     orders:12, spent:8450,  joined:'Jan 2025', active:true  },
+  { id:2, name:'Priya Shah',   email:'priya@gmail.com',  phone:'9876542222', city:'Ahmedabad', orders:8,  spent:5600,  joined:'Feb 2025', active:true  },
+  { id:3, name:'Suresh Kumar', email:'suresh@gmail.com', phone:'9876543333', city:'Rajkot',    orders:23, spent:16320, joined:'Dec 2024', active:true  },
+  { id:4, name:'Meena Desai',  email:'meena@gmail.com',  phone:'9876544444', city:'Veraval',   orders:4,  spent:2100,  joined:'Mar 2026', active:true  },
+  { id:5, name:'Hemant Bhai',  email:'hemant@gmail.com', phone:'9876545555', city:'Bhavnagar', orders:17, spent:12800, joined:'Nov 2024', active:false },
+  { id:6, name:'Nisha Agarwal',email:'nisha@gmail.com',  phone:'9876546666', city:'Vadodara',  orders:6,  spent:4300,  joined:'Jan 2026', active:true  },
+];
+
+function renderAdminCustomers() {
+  const search = ((document.getElementById('customerSearch')||{}).value||'').toLowerCase();
+  const filter = (document.getElementById('customerFilter')||{}).value||'all';
+  let list = customersData.filter(c => {
+    const sm = filter==='all'||(filter==='active'&&c.active)||(filter==='inactive'&&!c.active);
+    const qm = !search||c.name.toLowerCase().includes(search)||c.email.toLowerCase().includes(search);
+    return sm&&qm;
+  });
+  document.getElementById('customersTableBody').innerHTML = list.map(c=>`<tr>
+    <td><strong>${c.name}</strong></td><td>${c.email}</td><td>${c.phone}</td><td>${c.city}</td>
+    <td>${c.orders}</td><td><strong>₹${c.spent.toLocaleString()}</strong></td>
+    <td><span class="status-badge ${c.active?'delivered':'cancelled'}">${c.active?'Active':'Inactive'}</span></td>
+    <td style="display:flex;gap:4px">
+      <button class="admin-btn primary" style="padding:4px 8px;font-size:0.7rem" onclick="openEditCustomerModal(${c.id})">✏️ Edit</button>
+      <button class="admin-btn ${c.active?'danger':'success'}" style="padding:4px 8px;font-size:0.7rem" onclick="toggleCustomerStatus(${c.id})">${c.active?'Block':'Unblock'}</button>
+      <button class="admin-btn danger" style="padding:4px 8px;font-size:0.7rem" onclick="deleteCustomer(${c.id})">🗑️</button>
+    </td>
+  </tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:rgba(255,255,255,0.3);padding:2rem">No customers found</td></tr>';
+}
+
+function toggleCustomerStatus(id) {
+  const c=customersData.find(x=>x.id===id); if(!c) return;
+  c.active=!c.active; showToast(`${c.active?'✅ Unblocked':'🚫 Blocked'}: ${c.name}`); renderAdminCustomers();
+}
+function deleteCustomer(id) {
+  const c=customersData.find(x=>x.id===id);
+  if(!confirm('Delete customer '+c.name+'?')) return;
+  customersData=customersData.filter(x=>x.id!==id);
+  showToast('🗑️ '+c.name+' deleted'); renderAdminCustomers();
+}
+function openAddCustomerModal() { openGenericModal('Add New Customer',`
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Full Name</label><input class="admin-input" id="nc_name" placeholder="Rajan Patel"></div>
+    <div><label class="edit-field-label">Email</label><input class="admin-input" id="nc_email" placeholder="rajan@gmail.com"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="nc_phone" placeholder="9876543210"></div>
+    <div><label class="edit-field-label">City</label><input class="admin-input" id="nc_city" placeholder="Surat"></div>
+  </div>`,()=>{
+  const name=document.getElementById('nc_name').value.trim();
+  if(!name){showToast('❗ Enter customer name');return;}
+  customersData.push({id:Date.now(),name,email:document.getElementById('nc_email').value,
+    phone:document.getElementById('nc_phone').value,city:document.getElementById('nc_city').value,
+    orders:0,spent:0,joined:'Mar 2026',active:true});
+  showToast('✅ Customer added!'); renderAdminCustomers(); closeGenericModal();
+});}
+function openEditCustomerModal(id) {
+  const c=customersData.find(x=>x.id===id); if(!c) return;
+  openGenericModal('Edit Customer',`
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Full Name</label><input class="admin-input" id="ec_name" value="${c.name}"></div>
+    <div><label class="edit-field-label">Email</label><input class="admin-input" id="ec_email" value="${c.email}"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="ec_phone" value="${c.phone}"></div>
+    <div><label class="edit-field-label">City</label><input class="admin-input" id="ec_city" value="${c.city}"></div>
+  </div>`,()=>{
+    c.name=document.getElementById('ec_name').value;
+    c.email=document.getElementById('ec_email').value;
+    c.phone=document.getElementById('ec_phone').value;
+    c.city=document.getElementById('ec_city').value;
+    showToast('✅ Customer updated!'); renderAdminCustomers(); closeGenericModal();
+  });
+}
+
+// ── INVENTORY DATA ─────────────────────────────────────
+let inventoryData = [
+  { id:1, name:'Silver Pomfret', cat:'Fish',   stock:18, min:20 },
+  { id:2, name:'Tiger Prawns',   cat:'Prawn',  stock:45, min:15 },
+  { id:3, name:'Rohu Fish',      cat:'Fish',   stock:62, min:20 },
+  { id:4, name:'Blue Crab',      cat:'Crab',   stock:8,  min:10 },
+  { id:5, name:'Surmai',         cat:'Fish',   stock:33, min:15 },
+  { id:6, name:'Mixed Pack',     cat:'Ready',  stock:25, min:10 },
+  { id:7, name:'King Lobster',   cat:'Lobster',stock:4,  min:5  },
+];
+
+function renderAdminInventory() {
+  document.getElementById('inventoryTableBody').innerHTML = inventoryData.map(i=>{
+    const st = i.stock<=0?'cancelled':i.stock<i.min?'pending':'delivered';
+    const label = st==='delivered'?'In Stock':st==='pending'?'Low Stock':'Out of Stock';
+    return `<tr>
+      <td><strong>${i.name}</strong></td><td>${i.cat}</td>
+      <td><input class="admin-input" type="number" value="${i.stock}" style="width:80px;padding:4px 8px" onchange="updateStock(${i.id},this.value)"> kg</td>
+      <td><input class="admin-input" type="number" value="${i.min}" style="width:80px;padding:4px 8px" onchange="updateMinStock(${i.id},this.value)"> kg</td>
+      <td><span class="status-badge ${st}">${label}</span></td>
+      <td>Today</td>
+      <td style="display:flex;gap:4px">
+        <button class="admin-btn success" style="padding:4px 8px;font-size:0.7rem" onclick="restockItem(${i.id})">+Restock</button>
+        <button class="admin-btn danger" style="padding:4px 8px;font-size:0.7rem" onclick="deleteStock(${i.id})">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+function updateStock(id,val){const i=inventoryData.find(x=>x.id===id);if(i){i.stock=parseInt(val)||0;renderAdminInventory();}}
+function updateMinStock(id,val){const i=inventoryData.find(x=>x.id===id);if(i){i.min=parseInt(val)||0;renderAdminInventory();}}
+function restockItem(id){
+  const i=inventoryData.find(x=>x.id===id); if(!i) return;
+  const qty=parseInt(prompt(`Restock "${i.name}" — Enter quantity (kg):`)||'0');
+  if(qty>0){i.stock+=qty;showToast('✅ '+i.name+' restocked: +'+qty+' kg');renderAdminInventory();}
+}
+function deleteStock(id){
+  const i=inventoryData.find(x=>x.id===id);
+  if(!confirm('Remove "'+i.name+'" from inventory?')) return;
+  inventoryData=inventoryData.filter(x=>x.id!==id);
+  showToast('🗑️ '+i.name+' removed'); renderAdminInventory();
+}
+function openAddStockModal(){openGenericModal('Add Stock Item',`
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Product Name</label><input class="admin-input" id="ns_name" placeholder="Silver Pomfret"></div>
+    <div><label class="edit-field-label">Category</label><input class="admin-input" id="ns_cat" placeholder="Fish"></div>
+    <div><label class="edit-field-label">Current Stock (kg)</label><input class="admin-input" type="number" id="ns_stock" placeholder="50"></div>
+    <div><label class="edit-field-label">Min Threshold (kg)</label><input class="admin-input" type="number" id="ns_min" placeholder="15"></div>
+  </div>`,()=>{
+  const name=document.getElementById('ns_name').value.trim();
+  if(!name){showToast('❗ Enter product name');return;}
+  inventoryData.push({id:Date.now(),name,cat:document.getElementById('ns_cat').value,
+    stock:parseInt(document.getElementById('ns_stock').value)||0,
+    min:parseInt(document.getElementById('ns_min').value)||10});
+  showToast('✅ '+name+' added to inventory'); renderAdminInventory(); closeGenericModal();
+});}
+
+// ── DELIVERY BOYS DATA ─────────────────────────────────
+let deliveryBoys = [
+  { id:1, name:'Bhavesh Parmar', phone:'9876011111', zone:'North Veraval', ordersToday:8, status:'active' },
+  { id:2, name:'Kiran Solanki',  phone:'9876022222', zone:'South Veraval', ordersToday:6, status:'active' },
+  { id:3, name:'Nitin Rathod',   phone:'9876033333', zone:'Port Area',     ordersToday:11,status:'enroute' },
+  { id:4, name:'Suresh Bhai',    phone:'9876044444', zone:'Darbargadh',    ordersToday:0, status:'offduty' },
+];
+
+function renderDeliveryPage() {
+  const out=deliveryBoys.filter(b=>b.status==='enroute').length;
+  const done=deliveryBoys.reduce((s,b)=>s+b.ordersToday,0);
+  const pend=ordersData.filter(o=>o.status==='pending').length;
+  ['dStatOut','dStatDone','dStatPending','dStatAgents'].forEach((id,i)=>{
+    const el=document.getElementById(id); if(el) el.textContent=[out,done,pend,deliveryBoys.length][i];
+  });
+  document.getElementById('deliveryBoysBody').innerHTML = deliveryBoys.map(b=>`<tr>
+    <td><strong>${b.name}</strong></td><td>${b.phone}</td><td>${b.zone}</td>
+    <td>${b.ordersToday}</td>
+    <td>
+      <select class="admin-select" style="font-size:0.75rem;padding:4px 8px" onchange="updateBoyStatus(${b.id},this.value)">
+        <option value="active"  ${b.status==='active'  ?'selected':''}>✅ Active</option>
+        <option value="enroute" ${b.status==='enroute' ?'selected':''}>🚚 En Route</option>
+        <option value="offduty" ${b.status==='offduty' ?'selected':''}>💤 Off Duty</option>
+      </select>
+    </td>
+    <td style="display:flex;gap:4px">
+      <button class="admin-btn primary" style="padding:4px 8px;font-size:0.7rem" onclick="openEditBoyModal(${b.id})">✏️ Edit</button>
+      <button class="admin-btn danger" style="padding:4px 8px;font-size:0.7rem" onclick="deleteBoy(${b.id})">🗑️</button>
+    </td>
+  </tr>`).join('');
+  updateAssignSelects();
+}
+
+function updateBoyStatus(id,status){
+  const b=deliveryBoys.find(x=>x.id===id);if(b){b.status=status;renderDeliveryPage();showToast('👷 '+b.name+' → '+status);}
+}
+function deleteBoy(id){
+  const b=deliveryBoys.find(x=>x.id===id);
+  if(!confirm('Remove '+b.name+' from team?')) return;
+  deliveryBoys=deliveryBoys.filter(x=>x.id!==id);
+  showToast('🗑️ '+b.name+' removed'); renderDeliveryPage();
+}
+function openAddDeliveryBoyModal(){openGenericModal('Add Delivery Boy',`
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Full Name</label><input class="admin-input" id="nb_name" placeholder="Raju Parmar"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="nb_phone" placeholder="9876012345"></div>
+    <div><label class="edit-field-label">Delivery Zone</label><input class="admin-input" id="nb_zone" placeholder="East Veraval"></div>
+  </div>`,()=>{
+  const name=document.getElementById('nb_name').value.trim();
+  if(!name){showToast('❗ Enter name');return;}
+  deliveryBoys.push({id:Date.now(),name,phone:document.getElementById('nb_phone').value,
+    zone:document.getElementById('nb_zone').value,ordersToday:0,status:'active'});
+  showToast('✅ '+name+' added!'); renderDeliveryPage(); closeGenericModal();
+});}
+function openEditBoyModal(id){
+  const b=deliveryBoys.find(x=>x.id===id); if(!b) return;
+  openGenericModal('Edit Delivery Boy',`
+  <div style="display:grid;gap:0.9rem">
+    <div><label class="edit-field-label">Full Name</label><input class="admin-input" id="eb_name" value="${b.name}"></div>
+    <div><label class="edit-field-label">Phone</label><input class="admin-input" id="eb_phone" value="${b.phone}"></div>
+    <div><label class="edit-field-label">Zone</label><input class="admin-input" id="eb_zone" value="${b.zone}"></div>
+  </div>`,()=>{
+    b.name=document.getElementById('eb_name').value;
+    b.phone=document.getElementById('eb_phone').value;
+    b.zone=document.getElementById('eb_zone').value;
+    showToast('✅ Updated!'); renderDeliveryPage(); closeGenericModal();
+  });
+}
+function updateAssignSelects(){
+  const oSel=document.getElementById('assignOrderSel');
+  const bSel=document.getElementById('assignBoySel');
+  if(!oSel||!bSel) return;
+  oSel.innerHTML=ordersData.filter(o=>o.status!=='delivered'&&o.status!=='cancelled')
+    .map(o=>`<option value="${o.id}">#${o.id} — ${o.customer}</option>`).join('');
+  bSel.innerHTML=deliveryBoys.filter(b=>b.status!=='offduty')
+    .map(b=>`<option value="${b.id}">${b.name} (${b.zone})</option>`).join('');
+}
+function doAssignDelivery(){
+  const oid=document.getElementById('assignOrderSel').value;
+  const bid=parseInt(document.getElementById('assignBoySel').value);
+  const o=ordersData.find(x=>x.id===oid);
+  const b=deliveryBoys.find(x=>x.id===bid);
+  if(!o||!b){showToast('❗ Select order and delivery boy');return;}
+  o.deliveryBoy=b.name; o.status='processing'; b.ordersToday++;
+  showToast('✅ Order #'+oid+' assigned to '+b.name+'!');
+  renderAdminOrders(); renderDeliveryPage();
+}
+
+// ── COUPONS DATA ───────────────────────────────────────
+let couponsData = [
+  { id:1, code:'FISH20',    disc:'20%', min:400, used:143, exp:'31 Mar 2026', active:true },
+  { id:2, code:'PRAWN500',  disc:'Buy 1 Get Free', min:500, used:87, exp:'25 Mar 2026', active:true },
+  { id:3, code:'WELCOME100',disc:'₹100 off', min:200, used:312, exp:'30 Apr 2026', active:true },
+  { id:4, code:'SAVE15',    disc:'15%', min:350, used:56, exp:'15 Mar 2026', active:false },
+];
+
+function renderAdminCoupons(){
+  document.getElementById('couponsTableBody').innerHTML = couponsData.map(c=>`<tr>
+    <td><strong>${c.code}</strong></td><td>${c.disc}</td><td>₹${c.min}</td>
+    <td>${c.used} times</td><td>${c.exp}</td>
+    <td><span class="status-badge ${c.active?'delivered':'cancelled'}">${c.active?'Active':'Expired'}</span></td>
+    <td style="display:flex;gap:4px">
+      <button class="admin-btn ${c.active?'danger':'success'}" style="padding:4px 8px;font-size:0.7rem" onclick="toggleCoupon(${c.id})">${c.active?'Deactivate':'Activate'}</button>
+      <button class="admin-btn danger" style="padding:4px 8px;font-size:0.7rem" onclick="deleteCoupon(${c.id})">🗑️</button>
+    </td>
+  </tr>`).join('');
+}
+function toggleCoupon(id){const c=couponsData.find(x=>x.id===id);if(c){c.active=!c.active;showToast((c.active?'✅ Activated: ':'🚫 Deactivated: ')+c.code);renderAdminCoupons();}}
+function deleteCoupon(id){const c=couponsData.find(x=>x.id===id);if(!confirm('Delete coupon '+c.code+'?'))return;couponsData=couponsData.filter(x=>x.id!==id);showToast('🗑️ Coupon deleted');renderAdminCoupons();}
+function adminAddCoupon(){
+  const code=document.getElementById('newCouponCode').value.trim().toUpperCase();
+  const disc=document.getElementById('newCouponDisc').value;
+  const min=parseInt(document.getElementById('newCouponMin').value)||0;
+  const exp=document.getElementById('newCouponExp').value;
+  if(!code||!disc){showToast('❗ Enter code and discount');return;}
+  couponsData.push({id:Date.now(),code,disc:disc+'%',min,used:0,exp:exp||'—',active:true});
+  showToast('✅ Coupon '+code+' created!');
+  ['newCouponCode','newCouponDisc','newCouponMin','newCouponExp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  renderAdminCoupons();
+}
+
+// ── GENERIC MODAL ──────────────────────────────────────
+let _modalCallback = null;
+function openGenericModal(title, bodyHTML, onSave) {
+  _modalCallback = onSave;
+  document.getElementById('gModalTitle').textContent = title;
+  document.getElementById('gModalBody').innerHTML = bodyHTML;
+  document.getElementById('genericModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeGenericModal(){
+  document.getElementById('genericModal').classList.remove('open');
+  document.body.style.overflow='';
+  _modalCallback=null;
+}
+function gModalSave(){ if(_modalCallback) _modalCallback(); }
+
+function renderAdminProducts() {
+  const grid = document.getElementById('adminProductGrid');
+  if (!grid) return;
+  grid.innerHTML = products.map(p => {
+    const mainPhoto = (p.photos && p.photos.length) ? p.photos[0] : null;
+    const thumbHTML = mainPhoto
+      ? `<img src="${mainPhoto}" style="width:100%;height:100%;object-fit:cover;display:block">`
+      : `<div style="font-size:3rem;display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,rgba(0,61,91,0.8),rgba(0,180,216,0.2))">${p.icon||'🐟'}</div>`;
+    const photoCount = p.photos ? p.photos.length : 0;
+    return `
+    <div class="product-admin-card">
+      <div class="product-admin-img" style="position:relative;overflow:hidden">
+        ${thumbHTML}
+        ${photoCount > 1 ? `<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.6);color:white;font-size:0.65rem;padding:2px 7px;border-radius:50px">+${photoCount-1} more</span>` : ''}
+        ${photoCount === 0 ? `<span style="position:absolute;bottom:6px;left:6px;background:rgba(255,107,107,0.8);color:white;font-size:0.6rem;padding:2px 8px;border-radius:50px;font-weight:700">No Photo</span>` : ''}
+      </div>
+      <div class="product-admin-info">
+        <div class="product-admin-name">${p.name}</div>
+        <div class="product-admin-price">₹${p.price} <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);text-decoration:line-through">₹${p.origPrice}</span></div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:0.6rem">${p.weight} | ⭐${p.rating} | 📸 ${photoCount} photo${photoCount!==1?'s':''}</div>
+        <div class="product-admin-actions">
+          <button class="admin-btn primary" style="padding:5px 10px;font-size:0.73rem" onclick="openEditProduct(${p.id})">✏️ Edit</button>
+          <button class="admin-btn danger" style="padding:5px 10px;font-size:0.73rem" onclick="adminDeleteProduct(${p.id})">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showAddProduct() {
+  const f = document.getElementById('addProductForm');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── ADD PRODUCT PHOTOS ────────────────────────────────
+// ── ADD PRODUCT PHOTOS ────────────────────────────────
+let addPhotos = []; // base64 array for new product
+
+function handleAddPhotos(event) {
+  processFiles(Array.from(event.target.files), addPhotos, 'apPhotoPreview', 'apPhotoZone');
+  event.target.value = '';
+}
+function handleAddDrop(event) {
+  event.preventDefault();
+  document.getElementById('apPhotoZone').classList.remove('drag-over');
+  processFiles(Array.from(event.dataTransfer.files).filter(f=>f.type.startsWith('image/')), addPhotos, 'apPhotoPreview', 'apPhotoZone');
+}
+function clearAddPhotos() { addPhotos = []; document.getElementById('apPhotoPreview').innerHTML = ''; }
+
+function processFiles(files, arr, previewId, zoneId) {
+  const max = 6;
+  const remaining = max - arr.length;
+  if (remaining <= 0) { showToast('❗ Maximum 6 photos allowed'); return; }
+  const toAdd = files.slice(0, remaining);
+  if (files.length > remaining) showToast(`⚠️ Only ${remaining} more photo(s) added (max 6 total)`);
+  toAdd.forEach(file => {
+    if (file.size > 5*1024*1024) { showToast('❗ '+file.name+' exceeds 5MB limit'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      arr.push(e.target.result);
+      renderPhotoPreview(arr, previewId, zoneId);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoPreview(arr, previewId, zoneId) {
+  const el = document.getElementById(previewId);
+  el.innerHTML = arr.map((src, i) => `
+    <div class="photo-thumb">
+      <img src="${src}" alt="photo ${i+1}">
+      ${i===0 ? '<div class="photo-thumb-main">Main</div>' : `<button class="photo-thumb-set-main" title="Set as main" onclick="setMainPhoto(${i},'${previewId}','${zoneId}')">★</button>`}
+      <button class="photo-thumb-del" onclick="removePhoto(${i},'${previewId}','${zoneId}')">✕</button>
+    </div>`).join('') +
+    `<div style="font-size:0.75rem;color:rgba(255,255,255,0.35);align-self:center">${arr.length}/6 photos</div>`;
+  // hide zone if max reached
+  const zone = document.getElementById(zoneId);
+  if(zone) zone.style.display = arr.length >= 6 ? 'none' : 'block';
+}
+
+function removePhoto(idx, previewId, zoneId) {
+  const arr = previewId === 'apPhotoPreview' ? addPhotos : editNewPhotos;
+  if (previewId === 'epNewPhotos') { editNewPhotos.splice(idx,1); renderPhotoPreview(editNewPhotos, 'epNewPhotos', 'epPhotoZone'); return; }
+  addPhotos.splice(idx,1);
+  renderPhotoPreview(addPhotos, previewId, zoneId);
+}
+
+function setMainPhoto(idx, previewId, zoneId) {
+  let arr = previewId === 'apPhotoPreview' ? addPhotos : editNewPhotos;
+  const [item] = arr.splice(idx,1);
+  arr.unshift(item);
+  renderPhotoPreview(arr, previewId, zoneId);
+}
+
+function adminAddProduct() {
+  const name = document.getElementById('apName').value.trim();
+  const price = parseInt(document.getElementById('apPrice').value)||0;
+  const orig  = parseInt(document.getElementById('apOrigPrice').value)||Math.round(price*1.25);
+  const cat   = document.getElementById('apCat').value;
+  const weight= document.getElementById('apWeight').value.trim() || '500g';
+  const badge = document.getElementById('apBadge').value;
+  if (!name) { showToast('❗ Enter product name'); return; }
+  const discount = orig > price ? Math.round((1-price/orig)*100) : 0;
+  products.push({
+    id: Date.now(), name, icon:'🐟', category:cat, weight, price, origPrice:orig,
+    rating:4.5, reviews:0, badge, desc:'Fresh '+name,
+    weights:[weight], discount,
+    photos: [...addPhotos]
+  });
+  showToast('✅ '+name+' added!');
+  document.getElementById('addProductForm').style.display='none';
+  clearAddPhotos();
+  ['apName','apPrice','apOrigPrice','apWeight'].forEach(id=>document.getElementById(id).value='');
+  renderAdminProducts();
+  renderProducts(filteredProducts);
+}
+
+// ── EDIT PRODUCT PHOTOS ───────────────────────────────
+let editingProductId = null;
+let editNewPhotos = [];    // newly uploaded in edit modal
+let editExistingPhotos = []; // existing photos (can be removed)
+
+function handleEditPhotos(event) {
+  processFiles(Array.from(event.target.files), editNewPhotos, 'epNewPhotos', 'epPhotoZone');
+  event.target.value = '';
+}
+function handleEditDrop(event) {
+  event.preventDefault();
+  document.getElementById('epPhotoZone').classList.remove('drag-over');
+  processFiles(Array.from(event.dataTransfer.files).filter(f=>f.type.startsWith('image/')), editNewPhotos, 'epNewPhotos', 'epPhotoZone');
+}
+
+function renderExistingPhotos(arr) {
+  const el = document.getElementById('epExistingPhotos');
+  if (!arr || !arr.length) { el.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.8rem;padding:0.3rem 0">No existing photos</div>'; return; }
+  el.innerHTML = arr.map((src,i) => `
+    <div class="photo-thumb">
+      <img src="${src}" alt="existing ${i+1}">
+      ${i===0 ? '<div class="photo-thumb-main">Main</div>' : `<button class="photo-thumb-set-main" title="Set as main" onclick="setExistingMain(${i})">★</button>`}
+      <button class="photo-thumb-del" onclick="removeExistingPhoto(${i})">✕</button>
+    </div>`).join('') +
+    `<div style="font-size:0.72rem;color:rgba(255,255,255,0.3);align-self:center">${arr.length} existing</div>`;
+}
+
+function removeExistingPhoto(idx) {
+  editExistingPhotos.splice(idx,1);
+  renderExistingPhotos(editExistingPhotos);
+  updateEditZoneVisibility();
+}
+function setExistingMain(idx) {
+  const [item] = editExistingPhotos.splice(idx,1);
+  editExistingPhotos.unshift(item);
+  renderExistingPhotos(editExistingPhotos);
+}
+function updateEditZoneVisibility() {
+  const total = editExistingPhotos.length + editNewPhotos.length;
+  document.getElementById('epPhotoZone').style.display = total >= 6 ? 'none' : 'block';
+}
+
+function openEditProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingProductId = id;
+  editExistingPhotos = p.photos ? [...p.photos] : [];
+  editNewPhotos = [];
+
+  document.getElementById('epName').value     = p.name;
+  document.getElementById('epPrice').value    = p.price;
+  document.getElementById('epOrigPrice').value= p.origPrice;
+  document.getElementById('epWeight').value   = p.weight;
+  document.getElementById('epCat').value      = p.category;
+  document.getElementById('epBadge').value    = p.badge || '';
+  document.getElementById('epRating').value   = p.rating;
+  document.getElementById('epReviews').value  = p.reviews;
+  document.getElementById('epDesc').value     = p.desc;
+
+  renderExistingPhotos(editExistingPhotos);
+  document.getElementById('epNewPhotos').innerHTML = '';
+  updateEditZoneVisibility();
+
+  document.getElementById('editProductOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditProduct() {
+  document.getElementById('editProductOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  editingProductId = null;
+  editNewPhotos = [];
+  editExistingPhotos = [];
+}
+
+function closeEditOutside(e) {
+  if (e.target === document.getElementById('editProductOverlay')) closeEditProduct();
+}
+
+function saveEditProduct() {
+  if (!editingProductId) return;
+  const p = products.find(x => x.id === editingProductId);
+  if (!p) return;
+
+  const name    = document.getElementById('epName').value.trim();
+  const price   = parseInt(document.getElementById('epPrice').value) || p.price;
+  const orig    = parseInt(document.getElementById('epOrigPrice').value) || Math.round(price*1.25);
+  const weight  = document.getElementById('epWeight').value.trim() || p.weight;
+  const cat     = document.getElementById('epCat').value;
+  const badge   = document.getElementById('epBadge').value;
+  const rating  = parseFloat(document.getElementById('epRating').value) || p.rating;
+  const reviews = parseInt(document.getElementById('epReviews').value) || p.reviews;
+  const desc    = document.getElementById('epDesc').value.trim() || p.desc;
+  const discount= orig > price ? Math.round((1-price/orig)*100) : 0;
+
+  if (!name) { showToast('❗ Product name cannot be empty'); return; }
+
+  const allPhotos = [...editExistingPhotos, ...editNewPhotos].slice(0,6);
+  Object.assign(p, { name, price, origPrice:orig, weight, category:cat, badge, rating, reviews, desc, discount, photos: allPhotos });
+
+  showToast('✅ '+name+' updated! ('+allPhotos.length+' photos)');
+  closeEditProduct();
+  renderAdminProducts();
+  renderProducts(filteredProducts);
+}
+
+function adminDeleteProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm('Delete "' + p.name + '"? This cannot be undone.')) return;
+  const idx = products.indexOf(p);
+  products.splice(idx, 1);
+  showToast('🗑️ ' + p.name + ' deleted');
+  renderAdminProducts();
+  renderProducts(filteredProducts);
+}
+
+// ── INIT ───────────────────────────────────────────────
+renderProducts(products);
+renderHeaderUser();
+</script>
+
+<!-- ══ EDIT PRODUCT MODAL ══════════════════════════════ -->
+<div class="edit-product-overlay" id="editProductOverlay" onclick="closeEditOutside(event)">
+  <div class="edit-product-box" style="max-width:640px">
+    <div class="edit-product-header">
+      <h3>✏️ Edit Product</h3>
+      <button class="edit-product-close" onclick="closeEditProduct()">✕</button>
+    </div>
+    <div class="edit-product-body">
+
+      <!-- PHOTO SECTION -->
+      <div style="margin-bottom:1.5rem">
+        <label class="edit-field-label">Product Photos (Max 6)</label>
+        <!-- existing photos row -->
+        <div class="photo-preview-grid" id="epExistingPhotos" style="margin-bottom:0.8rem"></div>
+        <!-- upload zone -->
+        <div class="photo-upload-zone" id="epPhotoZone" onclick="document.getElementById('epPhotoInput').click()" ondrop="handleEditDrop(event)" ondragover="event.preventDefault()" ondragenter="this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')">
+          <div class="photo-upload-hint">
+            <div style="font-size:1.8rem;margin-bottom:0.3rem">📸</div>
+            <div style="font-weight:600;color:rgba(255,255,255,0.7);font-size:0.88rem">Click to add more photos or drag & drop</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:0.2rem">JPG, PNG, WEBP • Max 5MB each</div>
+          </div>
+        </div>
+        <input type="file" id="epPhotoInput" accept="image/*" multiple style="display:none" onchange="handleEditPhotos(event)">
+        <div class="photo-preview-grid" id="epNewPhotos" style="margin-top:0.6rem"></div>
+      </div>
+
+      <div class="edit-product-grid">
+        <div>
+          <label class="edit-field-label">Product Name</label>
+          <input class="admin-input" id="epName" placeholder="Product name">
+        </div>
+        <div>
+          <label class="edit-field-label">Price (₹)</label>
+          <input class="admin-input" id="epPrice" type="number" placeholder="299">
+        </div>
+        <div>
+          <label class="edit-field-label">Original Price (₹)</label>
+          <input class="admin-input" id="epOrigPrice" type="number" placeholder="399">
+        </div>
+        <div>
+          <label class="edit-field-label">Weight / Unit</label>
+          <input class="admin-input" id="epWeight" placeholder="500g">
+        </div>
+        <div>
+          <label class="edit-field-label">Category</label>
+          <select class="admin-input admin-select" id="epCat">
+            <option value="fish">🐟 Fish</option>
+            <option value="prawn">🦐 Prawn</option>
+            <option value="crab">🦀 Crab</option>
+            <option value="lobster">🦞 Lobster</option>
+            <option value="squid">🦑 Squid</option>
+            <option value="ready">🍱 Ready to Cook</option>
+            <option value="marinated">🌶️ Marinated</option>
+          </select>
+        </div>
+        <div>
+          <label class="edit-field-label">Badge</label>
+          <select class="admin-input admin-select" id="epBadge">
+            <option value="">None</option>
+            <option value="fresh">🌊 Fresh</option>
+            <option value="bestseller">⭐ Bestseller</option>
+            <option value="new">🆕 New</option>
+          </select>
+        </div>
+        <div>
+          <label class="edit-field-label">Rating (1–5)</label>
+          <input class="admin-input" id="epRating" type="number" step="0.1" min="1" max="5" placeholder="4.8">
+        </div>
+        <div>
+          <label class="edit-field-label">Reviews Count</label>
+          <input class="admin-input" id="epReviews" type="number" placeholder="120">
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <label class="edit-field-label">Description</label>
+        <textarea class="admin-input" id="epDesc" rows="2" placeholder="Product description..." style="resize:vertical;min-height:70px"></textarea>
+      </div>
+    </div>
+    <div class="edit-product-footer">
+      <button class="edit-cancel-btn" onclick="closeEditProduct()">Cancel</button>
+      <button class="edit-save-btn" onclick="saveEditProduct()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GENERIC ADMIN MODAL ════════════════════════════ -->
+<div class="generic-modal-overlay" id="genericModal" onclick="if(event.target===this)closeGenericModal()">
+  <div class="generic-modal-box">
+    <div class="generic-modal-header">
+      <h3 id="gModalTitle">Edit</h3>
+      <button class="edit-product-close" onclick="closeGenericModal()">✕</button>
+    </div>
+    <div class="generic-modal-body" id="gModalBody"></div>
+    <div class="generic-modal-footer">
+      <button class="gm-cancel-btn" onclick="closeGenericModal()">Cancel</button>
+      <button class="gm-save-btn" onclick="gModalSave()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CHECKOUT + PAYMENT MODAL ══════════════════════ -->
+<div class="modal-overlay" id="checkoutModal" style="z-index:6500;align-items:center" onclick="if(event.target===this)closeCheckoutModal()">
+  <div class="modal" style="max-width:500px;max-height:92vh;overflow-y:auto;padding:0;border-radius:24px;text-align:left">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,var(--deep),#004e73);padding:1.4rem 1.8rem;display:flex;align-items:center;justify-content:space-between;border-radius:24px 24px 0 0;position:sticky;top:0;z-index:2">
+      <div>
+        <div style="font-family:'Playfair Display',serif;color:var(--aqua);font-size:1.3rem">🛒 Checkout</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.78rem;margin-top:2px">Order confirm karo</div>
+      </div>
+      <button onclick="closeCheckoutModal()" style="background:rgba(255,255,255,0.12);border:none;color:white;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+    </div>
+
+    <div style="padding:1.5rem">
+
+      <!-- ORDER SUMMARY -->
+      <div style="margin-bottom:1.4rem">
+        <div style="font-weight:700;color:var(--deep);font-size:0.88rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem">📦 Order Summary</div>
+        <div id="co_items" style="margin-bottom:0.8rem"></div>
+        <div style="background:var(--sand);border-radius:12px;padding:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.88rem"><span style="color:var(--muted)">Subtotal</span><span id="co_subtotal" style="font-weight:600">₹0</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.88rem"><span style="color:var(--muted)">Delivery</span><span id="co_delivery" style="font-weight:600;color:var(--ocean)">₹49</span></div>
+          <div style="display:flex;justify-content:space-between;padding-top:0.6rem;border-top:1px solid #ddd;font-size:1rem"><span style="font-weight:700">Total</span><span id="co_total" style="font-weight:800;color:var(--ocean);font-family:'Playfair Display',serif;font-size:1.2rem">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- DELIVERY DETAILS -->
+      <div style="margin-bottom:1.4rem">
+        <div style="font-weight:700;color:var(--deep);font-size:0.88rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem">📍 Delivery Details</div>
+        <div style="display:grid;gap:0.8rem">
+          <div>
+            <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Full Name *</label>
+            <input class="form-input" id="co_name" type="text" placeholder="Rajan Patel" style="width:100%">
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Mobile Number *</label>
+            <input class="form-input" id="co_phone" type="tel" placeholder="98765 43210" maxlength="10" style="width:100%">
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Delivery Address *</label>
+            <textarea class="form-input" id="co_address" rows="2" placeholder="House no, Street, Area, City..." style="width:100%;resize:none;font-family:inherit"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div style="margin-bottom:1.5rem">
+        <div style="font-weight:700;color:var(--deep);font-size:0.88rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem">💳 Payment Method</div>
+        <div style="display:grid;gap:0.7rem">
+
+          <!-- Cash on Delivery -->
+          <div class="pay-option selected" id="pay_cod" onclick="selectPayment('cod')" style="border:2px solid var(--aqua);border-radius:14px;padding:1rem 1.2rem;cursor:pointer;display:flex;align-items:center;gap:0.9rem;transition:all 0.2s;background:rgba(0,180,216,0.05)">
+            <div style="width:42px;height:42px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">💵</div>
+            <div style="flex:1">
+              <div style="font-weight:700;color:var(--deep);font-size:0.95rem">Cash on Delivery</div>
+              <div style="font-size:0.78rem;color:var(--muted)">Delivery time pe cash do — koi advance nahi</div>
+            </div>
+            <div class="pay-check" style="width:20px;height:20px;border-radius:50%;background:var(--aqua);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem;color:white;font-weight:700">✓</div>
+          </div>
+
+          <!-- UPI -->
+          <div class="pay-option" id="pay_upi" onclick="selectPayment('upi')" style="border:2px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;cursor:pointer;display:flex;align-items:center;gap:0.9rem;transition:all 0.2s">
+            <div style="width:42px;height:42px;background:linear-gradient(135deg,#6366f1,#4f46e5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📱</div>
+            <div style="flex:1">
+              <div style="font-weight:700;color:var(--deep);font-size:0.95rem">UPI Payment</div>
+              <div style="font-size:0.78rem;color:var(--muted)">GPay, PhonePe, Paytm, BHIM — instant payment</div>
+              <div style="display:flex;gap:6px;margin-top:5px">
+                <span style="font-size:0.68rem;background:#f0f9ff;color:#0369a1;padding:2px 7px;border-radius:4px;font-weight:600">GPay</span>
+                <span style="font-size:0.68rem;background:#fdf4ff;color:#7e22ce;padding:2px 7px;border-radius:4px;font-weight:600">PhonePe</span>
+                <span style="font-size:0.68rem;background:#fffbeb;color:#92400e;padding:2px 7px;border-radius:4px;font-weight:600">Paytm</span>
+                <span style="font-size:0.68rem;background:#f0fdf4;color:#166534;padding:2px 7px;border-radius:4px;font-weight:600">BHIM</span>
+              </div>
+            </div>
+            <div class="pay-check" style="width:20px;height:20px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem;color:white;font-weight:700">✓</div>
+          </div>
+
+          <!-- UPI ID input -->
+          <div id="upi_section" style="display:none;padding:0 0.5rem">
+            <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">UPI ID enter karo</label>
+            <input class="form-input" id="upi_id" type="text" placeholder="yourname@upi / 98765@paytm" style="width:100%">
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">Example: name@okaxis, 9876543210@ybl, name@paytm</div>
+          </div>
+
+          <!-- Debit/Credit Card -->
+          <div class="pay-option" id="pay_card" onclick="selectPayment('card')" style="border:2px solid #e5e7eb;border-radius:14px;padding:1rem 1.2rem;cursor:pointer;display:flex;align-items:center;gap:0.9rem;transition:all 0.2s">
+            <div style="width:42px;height:42px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">💳</div>
+            <div style="flex:1">
+              <div style="font-weight:700;color:var(--deep);font-size:0.95rem">Debit / Credit Card</div>
+              <div style="font-size:0.78rem;color:var(--muted)">Visa, Mastercard, RuPay — safe & secure</div>
+            </div>
+            <div class="pay-check" style="width:20px;height:20px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem;color:white;font-weight:700">✓</div>
+          </div>
+
+          <!-- Card fields -->
+          <div id="card_section" style="display:none;padding:0 0.5rem">
+            <div style="display:grid;gap:0.6rem">
+              <div>
+                <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Card Number</label>
+                <input class="form-input" id="card_num" type="tel" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" style="width:100%;letter-spacing:2px">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+                <div>
+                  <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Expiry</label>
+                  <input class="form-input" id="card_exp" type="text" placeholder="MM/YY" maxlength="5" style="width:100%">
+                </div>
+                <div>
+                  <label style="font-size:0.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">CVV</label>
+                  <input class="form-input" id="card_cvv" type="password" placeholder="•••" maxlength="3" style="width:100%">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HIDDEN field for payment method -->
+      <input type="hidden" id="selectedPayMethod" value="cod">
+
+      <!-- Trust badges -->
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.2rem">
+        <span style="font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:3px">🔒 Secure checkout</span>
+        <span style="font-size:0.72rem;color:var(--muted)">•</span>
+        <span style="font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:3px">🔄 Easy returns</span>
+        <span style="font-size:0.72rem;color:var(--muted)">•</span>
+        <span style="font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:3px">❄️ Fresh guarantee</span>
+      </div>
+
+      <!-- Place Order Button -->
+      <button id="placeOrderBtn" onclick="placeOrder()" style="width:100%;padding:16px;background:linear-gradient(135deg,var(--ocean),var(--aqua));color:white;border:none;border-radius:50px;font-size:1.05rem;font-weight:700;cursor:pointer;letter-spacing:0.5px;transition:all 0.3s;box-shadow:0 8px 25px rgba(0,61,91,0.35)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        ✅ Place Order
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.pay-option.selected {
+  border-color: var(--aqua) !important;
+  background: rgba(0,180,216,0.05) !important;
+}
+.pay-option.selected .pay-check {
+  background: var(--aqua) !important;
+}
+.pay-option:not(.selected) .pay-check {
+  background: #e5e7eb !important;
+}
+</style>
+
+<!-- ══ ORDER CONFIRM MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="orderConfirmModal" style="z-index:7000">
+  <div class="modal" style="text-align:center;max-width:420px">
+    <div style="font-size:4rem;margin-bottom:0.5rem">🎉</div>
+    <h2 style="font-family:'Playfair Display',serif;color:var(--ocean);font-size:1.8rem;margin-bottom:0.5rem">Order Placed!</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem">Tamaro order maki lidho che! Delivery boy jaldi assign thase.</p>
+    <div style="background:var(--sand);border-radius:14px;padding:1.2rem;text-align:left;margin-bottom:1.5rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem">
+        <span style="color:var(--muted);font-size:0.85rem">Order ID</span>
+        <strong id="orderConfirmId" style="color:var(--ocean)">#AF12345</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem">
+        <span style="color:var(--muted);font-size:0.85rem">Amount</span>
+        <strong id="orderConfirmAmt">₹0</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem">
+        <span style="color:var(--muted);font-size:0.85rem">Payment</span>
+        <strong id="orderConfirmPay" style="color:var(--ocean)">Cash on Delivery</strong>
+      </div>
+      <div style="padding-top:0.6rem;border-top:1px solid #ddd;font-size:0.82rem;color:var(--muted);margin-top:0.3rem">🐟 <span id="orderConfirmItems"></span></div>
+      <div style="margin-top:0.4rem;font-size:0.82rem;color:var(--muted)">📍 <span id="orderConfirmAddr"></span></div>
+    </div>
+    <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="closeOrderConfirm();openMyOrders()">📦 Track Order</button>
+      <button class="btn-outline" style="color:var(--ocean);border-color:var(--ocean);background:white;border:2px solid var(--ocean);padding:12px 24px;border-radius:50px;cursor:pointer;font-weight:600" onclick="closeOrderConfirm()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MY ORDERS MODAL ════════════════════════════════ -->
+<div class="auth-overlay" id="myOrdersModal" onclick="if(event.target===this)closeMyOrders()" style="z-index:5500">
+  <div style="background:white;border-radius:24px;width:90%;max-width:560px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;animation:modalPop 0.3s ease">
+    <div style="background:linear-gradient(135deg,var(--deep),#004e73);padding:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+      <div>
+        <div style="font-family:'Playfair Display',serif;color:var(--aqua);font-size:1.3rem">📦 My Orders</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.8rem">Track all your AquaFresh orders</div>
+      </div>
+      <button class="auth-close-btn" onclick="closeMyOrders()">✕</button>
+    </div>
+    <div id="myOrdersList" style="overflow-y:auto;padding:1rem;flex:1"></div>
+  </div>
+</div>
+
+<!-- ══ DELIVERY BOY DASHBOARD ════════════════════════ -->
+<div class="auth-overlay" id="deliveryDashboard" style="z-index:7500;align-items:stretch;padding:0">
+  <div style="background:var(--deep);width:100%;max-width:480px;margin-left:auto;height:100vh;display:flex;flex-direction:column;overflow:hidden;animation:slideInRight 0.35s ease">
+    <!-- Header -->
+    <div style="background:rgba(0,0,0,0.3);border-bottom:1px solid rgba(0,180,216,0.2);padding:1.2rem 1.5rem;flex-shrink:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem">
+        <div>
+          <div style="font-family:'Playfair Display',serif;color:var(--aqua);font-size:1.2rem" id="ddName">Delivery Boy</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.78rem">Zone: <span id="ddZone">—</span> &nbsp;|&nbsp; <span id="ddStatus">Active</span></div>
+        </div>
+        <button onclick="closeDeliveryDashboard()" style="background:rgba(255,255,255,0.1);border:none;color:white;width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer">✕</button>
+      </div>
+      <div style="display:flex;gap:0.5rem">
+        <button onclick="updateMyStatus('active')"  style="flex:1;padding:7px;border-radius:50px;background:rgba(46,204,113,0.15);border:1px solid rgba(46,204,113,0.4);color:#2ecc71;font-size:0.75rem;cursor:pointer;font-weight:600">🟢 Active</button>
+        <button onclick="updateMyStatus('enroute')" style="flex:1;padding:7px;border-radius:50px;background:rgba(0,180,216,0.15);border:1px solid rgba(0,180,216,0.4);color:var(--aqua);font-size:0.75rem;cursor:pointer;font-weight:600">🚚 En Route</button>
+        <button onclick="updateMyStatus('offduty')" style="flex:1;padding:7px;border-radius:50px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);font-size:0.75rem;cursor:pointer;font-weight:600">💤 Off Duty</button>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;padding:1rem 1.5rem;flex-shrink:0;background:rgba(0,0,0,0.2)">
+      <div style="text-align:center;background:rgba(255,209,102,0.1);border-radius:12px;padding:0.8rem">
+        <div style="font-size:1.5rem;font-weight:900;color:var(--gold)" id="ddPendingCount">0</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.5)">Pending</div>
+      </div>
+      <div style="text-align:center;background:rgba(46,204,113,0.1);border-radius:12px;padding:0.8rem">
+        <div style="font-size:1.5rem;font-weight:900;color:#2ecc71" id="ddDoneCount">0</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.5)">Delivered</div>
+      </div>
+      <div style="text-align:center;background:rgba(0,180,216,0.1);border-radius:12px;padding:0.8rem">
+        <div style="font-size:1.5rem;font-weight:900;color:var(--aqua)" id="ddTotalCount">0</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.5)">Total</div>
+      </div>
+    </div>
+    <!-- Tabs -->
+    <div style="display:flex;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0">
+      <button class="dd-tab active" id="ddTab1" onclick="switchDdTab('ddTab1','ddOrderList','ddHistTab','ddHistoryList')" style="flex:1;padding:11px;background:none;border:none;color:var(--aqua);font-weight:600;cursor:pointer;border-bottom:2px solid var(--aqua);font-size:0.88rem">🚚 Active Orders</button>
+      <button class="dd-tab" id="ddHistTab" onclick="switchDdTab('ddHistTab','ddHistoryList','ddTab1','ddOrderList')" style="flex:1;padding:11px;background:none;border:none;color:rgba(255,255,255,0.4);font-weight:600;cursor:pointer;border-bottom:2px solid transparent;font-size:0.88rem">📋 History</button>
+    </div>
+    <!-- Order lists -->
+    <div id="ddOrderList" style="flex:1;overflow-y:auto;padding:1rem"></div>
+    <div id="ddHistoryList" style="flex:1;overflow-y:auto;padding:1rem;display:none"></div>
+  </div>
+</div>
+
+<style>
+@keyframes slideInRight { from{transform:translateX(100%)} to{transform:translateX(0)} }
+
+/* My Orders */
+.my-order-card {
+  background:var(--sand); border-radius:16px; padding:1.2rem;
+  margin-bottom:1rem; border:1px solid #e8e8e8;
+}
+.my-order-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem; }
+.my-order-id { font-weight:800;color:var(--ocean);font-size:1rem; }
+.my-order-date { font-size:0.75rem;color:var(--muted); }
+.my-order-items { font-size:0.85rem;color:var(--text);margin-bottom:0.5rem; }
+.my-order-footer { display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid #ddd; }
+.my-order-amount { font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ocean);font-weight:700; }
+
+/* Delivery Dashboard Order Cards */
+.dd-order-card {
+  background:rgba(255,255,255,0.05);border:1px solid rgba(0,180,216,0.2);
+  border-radius:16px;padding:1.2rem;margin-bottom:1rem;
+}
+.dd-order-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem; }
+.dd-order-id { font-weight:800;color:var(--aqua);font-size:1rem; }
+.dd-order-customer { color:rgba(255,255,255,0.8);font-size:0.85rem;margin-bottom:0.3rem; }
+.dd-order-items { color:rgba(255,255,255,0.6);font-size:0.82rem;margin-bottom:0.3rem; }
+.dd-order-addr { color:var(--aqua);font-size:0.8rem;margin-bottom:0.3rem; }
+.dd-order-amount { color:var(--gold);font-weight:700;font-size:0.9rem;margin-bottom:0.8rem; }
+.dd-order-actions { display:flex;gap:0.6rem; }
+.dd-btn { flex:1;padding:10px;border-radius:50px;border:none;cursor:pointer;font-weight:700;font-size:0.82rem;transition:all 0.2s; }
+.dd-btn.pickup  { background:rgba(0,180,216,0.2);color:var(--aqua);border:1px solid rgba(0,180,216,0.4); }
+.dd-btn.pickup:hover  { background:var(--aqua);color:var(--deep); }
+.dd-btn.deliver { background:rgba(46,204,113,0.2);color:#2ecc71;border:1px solid rgba(46,204,113,0.4); }
+.dd-btn.deliver:hover { background:#2ecc71;color:white; }
+</style>
+
+<script>
+function switchDdTab(activeId, showId, inactiveId, hideId) {
+  document.getElementById(showId).style.display='block';
+  document.getElementById(hideId).style.display='none';
+  document.getElementById(activeId).style.cssText += ';color:var(--aqua);border-bottom:2px solid var(--aqua)';
+  document.getElementById(inactiveId).style.cssText += ';color:rgba(255,255,255,0.4);border-bottom:2px solid transparent';
+}
+</script>
+
+</body>
+</html>
